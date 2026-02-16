@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Revision ULTIMATE – Zero to Hero | 10-Hour Study Guide</title>
+  <meta name="description"
+    content="300+ IT exam questions, 200+ flashcards, and full study guides covering hardware, networking, security, programming, and more." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #080d24;
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* === ANIMATED BACKGROUND === */
+    .bg-universe {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 20% 50%, #0f1b4d 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, #1a1050 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, #0c1638 0%, transparent 60%),
+        #080d24;
+    }
+
+    .bg-universe::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, rgba(120, 160, 255, 0.5) 50%, transparent 50%),
+        radial-gradient(1px 1px at 25% 40%, rgba(180, 200, 255, 0.4) 50%, transparent 50%),
+        radial-gradient(1px 1px at 50% 10%, rgba(100, 140, 255, 0.6) 50%, transparent 50%),
+        radial-gradient(1px 1px at 70% 60%, rgba(150, 180, 255, 0.35) 50%, transparent 50%),
+        radial-gradient(1px 1px at 85% 30%, rgba(200, 210, 255, 0.45) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 15% 70%, rgba(100, 160, 255, 0.55) 50%, transparent 50%),
+        radial-gradient(1px 1px at 40% 80%, rgba(130, 170, 255, 0.4) 50%, transparent 50%),
+        radial-gradient(1px 1px at 60% 45%, rgba(170, 190, 255, 0.3) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 90% 75%, rgba(110, 150, 255, 0.5) 50%, transparent 50%),
+        radial-gradient(1px 1px at 35% 25%, rgba(160, 185, 255, 0.4) 50%, transparent 50%);
+      opacity: 0.8;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      will-change: auto;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: rgba(56, 100, 220, 0.12);
+      top: 10%;
+      left: 5%;
+    }
+
+    .orb-2 {
+      width: 250px;
+      height: 250px;
+      background: rgba(120, 80, 200, 0.1);
+      top: 60%;
+      right: 10%;
+    }
+
+    .orb-3 {
+      width: 200px;
+      height: 200px;
+      background: rgba(50, 130, 250, 0.08);
+      bottom: 10%;
+      left: 40%;
+    }
+
+    /* === GLASS MORPHISM === */
+    .glass {
+      background: rgba(12, 18, 50, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(100, 140, 255, 0.12);
+    }
+
+    .glass-card {
+      background: rgba(16, 24, 60, 0.8);
+      border: 1px solid rgba(100, 140, 255, 0.15);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(100, 160, 255, 0.35);
+      box-shadow: 0 4px 20px rgba(50, 100, 255, 0.1);
+    }
+
+    /* === FLIP CARDS === */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg) translateZ(0);
+    }
+
+    .-rotate-y-180 {
+      transform: rotateY(-180deg) translateZ(0);
+    }
+
+    .rotate-y-0 {
+      transform: rotateY(0deg) translateZ(0);
+    }
+
+    /* === SCROLLBAR === */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 20, 50, 0.5);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(80, 120, 255, 0.4);
+      border-radius: 3px;
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes countUp {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.5s ease-out both;
+    }
+
+    .animate-fade-in-down {
+      animation: fadeInDown 0.4s ease-out both;
+    }
+
+    .animate-zoom-in {
+      animation: zoomIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .animate-slide-left {
+      animation: slideInLeft 0.4s ease-out both;
+    }
+
+    .animate-pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .animate-count {
+      animation: countUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .stagger-1 {
+      animation-delay: 0.05s;
+    }
+
+    .stagger-2 {
+      animation-delay: 0.1s;
+    }
+
+    .stagger-3 {
+      animation-delay: 0.15s;
+    }
+
+    .stagger-4 {
+      animation-delay: 0.2s;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa, #a78bfa, #60a5fa);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    .shimmer-btn {
+      background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    /* === STUDY GUIDE DARK THEME === */
+    .study-section h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 1.5rem 0 0.75rem;
+      color: #c7d2fe;
+    }
+
+    .study-section h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.5rem;
+      color: #93a3e8;
+    }
+
+    .study-section p {
+      line-height: 1.7;
+      margin: 0.5rem 0;
+      color: #94a3b8;
+    }
+
+    .study-section ul {
+      padding-left: 1.5rem;
+      margin: 0.5rem 0;
+    }
+
+    .study-section li {
+      margin: 0.4rem 0;
+      line-height: 1.6;
+      color: #94a3b8;
+    }
+
+    .study-section .term {
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .study-section .highlight {
+      background: rgba(59, 130, 246, 0.15);
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: #93c5fd;
+    }
+
+    /* === MOBILE FIRST === */
+    @media (max-width: 768px) {
+      .mobile-stack {
+        flex-direction: column !important;
+      }
+
+      .mobile-full {
+        width: 100% !important;
+      }
+
+      .mobile-text-sm {
+        font-size: 0.8rem !important;
+      }
+
+      .mobile-p-3 {
+        padding: 0.75rem !important;
+      }
+
+      .mobile-gap-2 {
+        gap: 0.5rem !important;
+      }
+
+      .mobile-hidden {
+        display: none !important;
+      }
+
+      .mobile-grid-1 {
+        grid-template-columns: 1fr !important;
+      }
+
+      .mobile-grid-2 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* === PROGRESS BAR === */
+    .progress-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(50, 70, 130, 0.4);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transition: width 0.5s ease;
+    }
+
+    /* === BUTTON STYLES === */
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    .btn-danger:hover {
+      box-shadow: 0 6px 24px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    .btn-purple:hover {
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .btn-emerald:hover {
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.4);
+    }
+
+    /* === LIVES HEART === */
+    .heart {
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .heart-dead {
+      opacity: 0.2;
+      transform: scale(0.8);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    // Icons
+    const Icon = ({ children, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+        strokeLinejoin="round" className={className}>{children}</svg>
+    );
+    const TerminalIcon = ({ className }) => (<Icon className={className}><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>);
+    const BookIcon = ({ className }) => (<Icon className={className}><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></Icon>);
+    const LayersIcon = ({ className }) => (<Icon className={className}><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></Icon>);
+    const AlertTriangleIcon = ({ className }) => (<Icon className={className}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></Icon>);
+    const CheckCircleIcon = ({ className }) => (<Icon className={className}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></Icon>);
+    const XCircleIcon = ({ className }) => (<Icon className={className}><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></Icon>);
+    const ArrowRightIcon = ({ className }) => (<Icon className={className}><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></Icon>);
+    const AwardIcon = ({ className }) => (<Icon className={className}><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></Icon>);
+    const ClockIcon = ({ className }) => (<Icon className={className}><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></Icon>);
+    const BookOpenIcon = ({ className }) => (<Icon className={className}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></Icon>);
+
+    // =========================================================================
+    // FLASHCARD DATA - 200+ cards across all topics
+    // =========================================================================
+    const FLASHCARD_DATA = {
+      phase1: {
+        title: "Book 1: The Fundamentals",
+        description: "Hardware, Software, Networking Basics, and Everyday Computing.",
+        topics: [
+          {
+            category: "IT & Core Definitions",
+            cards: [
+              { term: "Information Technology (IT)", def: "The field involving the use of computers to store, retrieve, transmit, and manipulate data.", context: "IT is the backbone of modern business operations." },
+              { term: "Hardware", def: "The physical, tangible parts of a computer system.", context: "Monitor, keyboard, hard drive, chips, cables." },
+              { term: "Software", def: "The programs and operating information used by a computer.", context: "Windows, Photoshop, Word — you install software." },
+              { term: "Technical Support", def: "Assisting end-users with hardware or software issues, linked to Quality Assurance.", context: "A helpdesk technician provides technical support." },
+              { term: "Data Processing", def: "The act of entering, organizing, and manipulating data — writing code and organizing data.", context: "An actuary entering figures performs data processing." },
+              { term: "Information Security", def: "Encoding online data transfers and updating security software to protect data.", context: "Banks use info security to protect transactions." },
+              { term: "Encoding / Encryption", def: "Converting data into a secure format to prevent unauthorized access.", context: "Sensitive emails are encoded before sending." },
+              { term: "Peripheral", def: "An external device that provides input or output for the computer.", context: "Mouse, Printer, Scanner, Webcam." }
+            ]
+          },
+          {
+            category: "Computer Types & Hierarchy",
+            cards: [
+              { term: "Supercomputer", def: "The apex of computing power, used for massive calculations like weather forecasting.", context: "Businesses rarely need supercomputers." },
+              { term: "Mainframe", def: "A robust computer processing large data volumes and supporting many users simultaneously.", context: "Banks use mainframes for millions of daily transactions." },
+              { term: "Server", def: "A central computer providing services (file access, printing) to other networked computers.", context: "The server provides access to all printers." },
+              { term: "Workstation", def: "A very fast computer for powerful technical programs like CAD software.", context: "More powerful than a standard desktop PC." },
+              { term: "Desktop Computer", def: "A standard personal computer for word processing and spreadsheets.", context: "Your everyday office or home PC." },
+              { term: "Laptop", def: "A portable computer that can be carried and used on the go.", context: "Has battery, screen, keyboard all in one." },
+              { term: "PDA (Personal Digital Assistant)", def: "A handheld device used for organizing schedules (legacy concept, replaced by smartphones).", context: "May appear on tests as a legacy term." },
+              { term: "Thin Client", def: "A lightweight computer that depends on a server for processing.", context: "Used in offices to reduce costs and maintenance." }
+            ]
+          },
+          {
+            category: "Inside the Computer",
+            cards: [
+              { term: "Motherboard", def: "The main circuit board connecting all other components — the nervous system.", context: "Attach the motherboard to the case first." },
+              { term: "CPU (Central Processing Unit)", def: "The 'brain' of the computer that carries out instructions.", context: "Connects to the motherboard's primary socket." },
+              { term: "Heat Sink & Fan", def: "Thermal management: heat sink draws heat away (passive), fan blows air (active cooling).", context: "Prevents the CPU from overheating." },
+              { term: "RAM (Random Access Memory)", def: "Short-term, quick memory for data currently in use. Volatile — lost when power off.", context: "Slow with many programs? Get more RAM." },
+              { term: "ROM (Read Only Memory)", def: "Non-volatile memory with permanent instructions like BIOS.", context: "Cannot be easily changed by the user." },
+              { term: "Hard Drive (HDD)", def: "Magnetic long-term storage where data stays even when power is off.", context: "Slower but cheaper than SSDs." },
+              { term: "SSD (Solid State Drive)", def: "Flash storage with no moving parts — much faster than HDD.", context: "Uses flash memory chips instead of spinning disks." },
+              { term: "Power Supply Unit (PSU)", def: "Converts AC mains electricity to low-voltage DC power for components.", context: "The box where you plug in the power cord." },
+              { term: "Expansion Card", def: "Extra circuit board inserted into motherboard to add functionality.", context: "Graphics card, Sound card, Wi-Fi card." },
+              { term: "BIOS (Basic Input/Output System)", def: "Firmware that initializes hardware during booting before OS loads.", context: "Press F2 or DEL during startup to access BIOS." }
+            ]
+          },
+          {
+            category: "Input & Output Devices",
+            cards: [
+              { term: "Input Device", def: "Hardware used to send data TO a computer.", context: "Keyboard, Mouse, Microphone, Scanner." },
+              { term: "Output Device", def: "Hardware that receives data FROM a computer.", context: "Monitor, Printer, Speakers, Projector." },
+              { term: "Scanner", def: "Digitizes physical documents — reads images and sends them to a computer.", context: "Used to convert paper documents to digital." },
+              { term: "Touch Screen", def: "A monitor allowing direct interaction by finger, eliminating the need for a mouse.", context: "Used in retail point-of-sale systems." },
+              { term: "Microphone", def: "An input device that captures audio.", context: "Used for voice calls, recording, dictation." },
+              { term: "Monitor (LCD)", def: "The visual display screen — an output device.", context: "LCD = Liquid Crystal Display." },
+              { term: "USB (Universal Serial Bus)", def: "The standard connection interface for most peripherals.", context: "USB-A, USB-C, USB 3.0 are common types." },
+              { term: "Webcam", def: "A video camera that feeds its images to a computer in real time.", context: "Used for video calls and conferencing." }
+            ]
+          },
+          {
+            category: "Networking Basics",
+            cards: [
+              { term: "LAN (Local Area Network)", def: "A network connecting computers within a small physical area like an office.", context: "LANs typically use cables (Ethernet)." },
+              { term: "WLAN (Wireless LAN)", def: "A network using wireless signals (Wi-Fi) instead of cables.", context: "No cables needed — uses radio waves." },
+              { term: "WAN (Wide Area Network)", def: "A network covering a large geographic area.", context: "The Internet is the biggest WAN." },
+              { term: "Router", def: "The traffic director — links computers to the network and the network to the Internet.", context: "The router is the gateway to the Internet." },
+              { term: "IP Address", def: "A unique numerical label assigned to each device on a network (e.g., 192.168.1.1).", context: "Every device needs a unique IP to communicate." },
+              { term: "DHCP", def: "Dynamic Host Configuration Protocol — automatically assigns IP addresses to devices.", context: "Renewing DHCP fixes most IP problems." },
+              { term: "CAT-5 Cable", def: "The standard physical cable used to connect devices in a LAN.", context: "Also CAT-5e and CAT-6 for faster speeds." },
+              { term: "Configuration", def: "The specific software settings that allow hardware to function correctly.", context: "Network configuration determines connectivity." },
+              { term: "Power Cycle", def: "Turning a device off and on again to reset its state.", context: "The classic IT troubleshooting first step." },
+              { term: "Modem", def: "Device converting digital signals to analog and vice versa for transmission.", context: "Modulator-Demodulator — connects to ISP." }
+            ]
+          },
+          {
+            category: "User Interface & GUI",
+            cards: [
+              { term: "GUI (Graphical User Interface)", def: "Visual way of interacting with a computer using icons, windows, and menus.", context: "Click icons instead of typing commands." },
+              { term: "Desktop", def: "The main background area of the screen where icons reside.", context: "Your computer's home screen." },
+              { term: "Icon", def: "A small picture representing a file or program.", context: "Double-click an icon to open it." },
+              { term: "Shortcut", def: "A specialized icon that links to a file/program located elsewhere for quick access.", context: "Creates a link without moving the original file." },
+              { term: "Pointer / Cursor", def: "The on-screen arrow controlled by the mouse.", context: "Move the pointer to click on objects." },
+              { term: "Drag and Drop", def: "Moving files or objects by clicking, holding, and moving the mouse.", context: "Drag files to folders to organize them." },
+              { term: "Minimize", def: "Hides the window to the taskbar without closing it.", context: "The window is still running in background." },
+              { term: "Maximize", def: "Expands the window to fill the entire screen.", context: "Click the square button at top-right." },
+              { term: "Operating System (OS)", def: "System software managing computer hardware and software resources.", context: "Windows, macOS, Linux, Android." },
+              { term: "Kernel", def: "The core of the OS that manages system resources and hardware communication.", context: "The most fundamental part of the OS." }
+            ]
+          },
+          {
+            category: "Word Processing & Email",
+            cards: [
+              { term: "Word Processor", def: "Software for creating and editing text documents.", context: "Microsoft Word, Google Docs, LibreOffice." },
+              { term: "File Format", def: "The type of a file determined by its extension (.txt, .doc, .pdf).", context: "Compatibility issues arise with wrong formats." },
+              { term: "Formatting", def: "The visual style of text — font, size, color, layout.", context: "Bold, italic, underline are formatting options." },
+              { term: "Template", def: "A pre-designed document structure used to save time.", context: "Resume templates, invoice templates." },
+              { term: "Macro", def: "A saved sequence of commands/keystrokes to automate repetitive tasks.", context: "Record a macro to format reports automatically." },
+              { term: "Email Client", def: "Software installed on computer to manage email (like Outlook).", context: "Different from webmail accessed via browser." },
+              { term: "ISP (Internet Service Provider)", def: "The company providing internet access.", context: "Comcast, Vodafone, AT&T." },
+              { term: "POP3", def: "Post Office Protocol 3 — protocol for receiving/downloading incoming mail.", context: "Downloads email to your device." },
+              { term: "SMTP", def: "Simple Mail Transfer Protocol — protocol for sending outgoing mail.", context: "Used when you hit 'Send' on an email." },
+              { term: "Domain Name", def: "The part of an email address after @ (e.g., @company.com).", context: "Also used for website addresses." }
+            ]
+          },
+          {
+            category: "Web Technologies",
+            cards: [
+              { term: "URL (Uniform Resource Locator)", def: "The specific address of a web resource.", context: "http://www.example.com is a URL." },
+              { term: "Hyperlink", def: "A clickable link navigating to another page or resource.", context: "Usually displayed as blue underlined text." },
+              { term: "HTML", def: "HyperText Markup Language — the coding language for creating web pages.", context: "Uses tags like <body> and <h1>." },
+              { term: "CSS", def: "Cascading Style Sheets — controls the look and feel of web pages.", context: "Colors, fonts, layouts are defined in CSS." },
+              { term: "Meta Tag", def: "Hidden text in a web page's code helping search engines categorize the page.", context: "Improves visibility in search results (SEO)." },
+              { term: "Browser", def: "Software used to access and view websites.", context: "Chrome, Firefox, Safari, Edge." },
+              { term: "Search Engine", def: "A program that searches for items in a database matching keywords.", context: "Google, Bing, DuckDuckGo." },
+              { term: "Cookie", def: "Small text file stored on your computer by websites to remember preferences.", context: "Used for login sessions and personalization." },
+              { term: "HTTPS", def: "HTTP Secure — encrypted version of HTTP for secure web browsing.", context: "The 's' stands for Secure (uses SSL/TLS)." },
+              { term: "Web Design vs Development", def: "Design = Appearance & Usability (CSS). Development = Functionality & Coding.", context: "Designers make it pretty, developers make it work." }
+            ]
+          },
+          {
+            category: "Graphics, Databases & More",
+            cards: [
+              { term: "Resolution", def: "The clarity of an image, determined by the number of pixels.", context: "1920x1080 = Full HD resolution." },
+              { term: "Pixel", def: "The smallest unit of a digital image — a tiny dot on screen.", context: "More pixels = sharper image." },
+              { term: "Crop", def: "Removing outer parts of an image to focus on a subject.", context: "Cropping removes unwanted edges." },
+              { term: "JPEG", def: "A common compressed file format for images.", context: "Good for photos, uses lossy compression." },
+              { term: "Spreadsheet", def: "Software for calculations with formulas, cells, and worksheets.", context: "Microsoft Excel is the most common." },
+              { term: "Database", def: "An organized collection of data with fields, records, and queries.", context: "Phone books, bank records are databases." },
+              { term: "Field", def: "A category/column in a database (e.g., Name, Age, Email).", context: "Each field holds one type of data." },
+              { term: "Record", def: "A single entry/row in a database.", context: "One person's info = one record." },
+              { term: "Query", def: "A search command to find specific data in a database.", context: "SELECT * FROM users WHERE age > 18" },
+              { term: "Primary Key", def: "A unique identifier for each record in a database.", context: "Student ID, Social Security Number." },
+              { term: "Desktop Publishing (DTP)", def: "Software for creating high-quality printed materials with precise layouts.", context: "Adobe InDesign, Microsoft Publisher." },
+              { term: "Offset Lithography", def: "A standard printing method for high-volume print jobs.", context: "Used for magazines, newspapers, books." }
+            ]
+          },
+          {
+            category: "Videoconferencing & E-Commerce",
+            cards: [
+              { term: "Codec", def: "Technology that compresses/decompresses video and audio data.", context: "Enables smooth video streaming." },
+              { term: "Multipoint Videoconference", def: "A video call involving three or more locations simultaneously.", context: "Used for team meetings across offices." },
+              { term: "Echo Cancellation", def: "Audio technology that removes feedback/echo during calls.", context: "Prevents hearing your own voice repeated." },
+              { term: "E-Commerce", def: "Buying and selling goods or services over the Internet.", context: "Amazon, eBay are e-commerce platforms." },
+              { term: "Shopping Cart", def: "Software allowing customers to accumulate items before purchase.", context: "Add items, then checkout and pay." },
+              { term: "SSL (Secure Sockets Layer)", def: "Security protocol for encrypting online transactions.", context: "Look for the padlock icon in browser." },
+              { term: "Affiliate", def: "A partner who drives traffic to a site for a commission.", context: "Bloggers earn money as affiliates." },
+              { term: "VoIP", def: "Voice over Internet Protocol — making voice calls over the Internet.", context: "Skype, Zoom use VoIP technology." }
+            ]
+          },
+          {
+            category: "Web Design & Advertising",
+            cards: [
+              { term: "Above the Fold", def: "Content on a website that is visible without scrolling down after the page loads.", context: "Key ads and CTAs should be above the fold." },
+              { term: "Ad Product", def: "An advertising opportunity such as a banner located on a website.", context: "Websites sell ad products to generate revenue." },
+              { term: "Animated GIF", def: "The combination of multiple GIF files in one advertisement to create animation.", context: "Simple animations without JavaScript." },
+              { term: "Campaign", def: "An agreement between an advertising company and client outlining ad types, placement, and duration.", context: "A marketing campaign defines ad strategy." },
+              { term: "Click Tracking", def: "The process of counting and keeping track of the number of clicks an advertisement receives.", context: "Used to measure ad effectiveness." },
+              { term: "Click-Through Rate (CTR)", def: "The ratio of clicked advertisements to the total number of advertisements viewed.", context: "Higher CTR = more effective ad." },
+              { term: "CPC (Cost Per Click)", def: "A pricing model where rates are charged according to how many clicks an ad receives.", context: "Advertisers pay only when someone clicks." },
+              { term: "CPM (Cost Per 1,000 Impressions)", def: "A pricing model where rates are charged per thousand people who view the advertisement.", context: "Used for brand awareness campaigns." },
+              { term: "Commission", def: "The amount of money charged by a website for hosting advertisements.", context: "Websites earn commission from ad displays." },
+              { term: "Frequency Capping", def: "Ensuring a specific visitor does not see the same advertisement an excessive number of times.", context: "Prevents ad fatigue for users." },
+              { term: "Geo Targeting", def: "Showing advertisements in geographical areas where they are relevant.", context: "Local businesses use geo targeting." },
+              { term: "Popup", def: "An advertisement that suddenly appears in a new window in a browser.", context: "Pop-up blockers prevent these ads." },
+              { term: "Hang (a website)", def: "To prevent a website from loading all the way.", context: "Heavy scripts can hang a page." }
+            ]
+          },
+          {
+            category: "Web Development & Scripting",
+            cards: [
+              { term: "Anchor", def: "A word, phrase, or image that includes a hyperlink and can be used for navigation.", context: "HTML <a> tag creates anchors." },
+              { term: "Applet", def: "A small application that is embedded in a webpage.", context: "Java applets ran inside browsers (legacy)." },
+              { term: "CAD (Computer-Aided Design)", def: "The use of a computer to design things such as machines or buildings.", context: "Engineers and architects use CAD software." },
+              { term: "CBT (Computer-Based Training)", def: "The use of a computer to train employees.", context: "Online courses are a form of CBT." },
+              { term: "Editor", def: "A program used to create and change files.", context: "Code editors like VS Code, text editors like Notepad." },
+              { term: "Flash", def: "A media format used to add videos, animations, and other media to a website (now deprecated).", context: "Flash was replaced by HTML5." },
+              { term: "Multimedia", def: "Any type of media used on a webpage, including images, animations, and videos.", context: "Modern websites are rich in multimedia." },
+              { term: "MPEG", def: "A video format used to compress videos into smaller files.", context: "MP4 is based on the MPEG standard." },
+              { term: "PHP", def: "A scripting language used to create dynamic web pages.", context: "WordPress is built with PHP." },
+              { term: "Script", def: "A group of commands to be carried out automatically by a computer.", context: "JavaScript scripts run in browsers." },
+              { term: "Visual Basic", def: "A simple programming language with a graphical component.", context: "Used for rapid application development." },
+              { term: "XML", def: "Extensive Markup Language — a programming language used to encode and structure data on web pages.", context: "XML is used for data exchange between systems." },
+              { term: "DVD (Digital Video Disc)", def: "A storage disc read by a laser that can store media files such as videos and images.", context: "DVDs store up to 4.7 GB of data." },
+              { term: "FAQ", def: "Frequently Asked Questions — a list of common questions with their answers.", context: "Most websites have a FAQ section." },
+              { term: "Gallery", def: "A collection of icons or pictures organized in a file or page.", context: "Photo galleries display images in a grid." }
+            ]
+          }
+        ]
+      },
+      phase2: {
+        title: "Book 2: Technical Specs & Media",
+        description: "Performance metrics, programming, internet infrastructure, and multimedia.",
+        topics: [
+          {
+            category: "Performance & Memory",
+            cards: [
+              { term: "Bus Speed", def: "Measured in MHz — determines how fast CPU communicates with RAM.", context: "Higher bus speed = faster data transfer." },
+              { term: "Clock Speed", def: "The operating speed of a CPU, measured in GHz (Gigahertz).", context: "3.5 GHz = 3.5 billion cycles per second." },
+              { term: "DIMM vs SIMM", def: "DIMM (64-bit, modern RAM) vs SIMM (32-bit, older RAM modules).", context: "DIMM is the current standard for desktops." },
+              { term: "Virtual Memory / Paging File", def: "When RAM is full, the computer uses hard drive space as temporary RAM.", context: "Slower than real RAM but prevents crashes." },
+              { term: "Cache Memory", def: "Small, fast memory close to the CPU that stores frequently used data.", context: "L1, L2, L3 cache — L1 is fastest." },
+              { term: "Bandwidth", def: "The maximum data transfer rate of a network connection.", context: "Like the width of a water pipe." },
+              { term: "Latency", def: "The time delay between a request for data and the start of transfer.", context: "Low latency = faster response time." },
+              { term: "Bit / Byte", def: "Bit = 0 or 1 (smallest data unit). Byte = 8 bits.", context: "All digital data is stored as bits." },
+              { term: "KB → MB → GB → TB", def: "Kilobyte (1024 B) → Megabyte (1024 KB) → Gigabyte (1024 MB) → Terabyte (1024 GB).", context: "Each step is roughly 1000× larger." }
+            ]
+          },
+          {
+            category: "Programming Fundamentals",
+            cards: [
+              { term: "Machine Code", def: "Binary (1s and 0s) language the CPU directly executes.", context: "The lowest level of programming." },
+              { term: "Assembly Language", def: "A low-level language close to machine code using mnemonics.", context: "MOV, ADD, SUB are assembly instructions." },
+              { term: "Compiler", def: "Software translating human-readable source code into machine code all at once.", context: "C++ and Java use compilers." },
+              { term: "Interpreter", def: "Translates and executes source code line by line.", context: "Python and JavaScript use interpreters." },
+              { term: "Source Code", def: "Human-readable code written by programmers.", context: "What you type in a code editor." },
+              { term: "Java", def: "A popular, versatile high-level programming language.", context: "'Write once, run anywhere' philosophy." },
+              { term: "C++", def: "Extension of C language adding object-oriented features.", context: "Used for games, OS, high-performance apps." },
+              { term: "Algorithm", def: "A step-by-step set of instructions to solve a problem.", context: "Like a recipe — specific steps in order." },
+              { term: "Bug", def: "An error or flaw in software that causes unexpected behavior.", context: "Debugging = finding and fixing bugs." },
+              { term: "Open Source", def: "Software with source code anyone can inspect, modify, and distribute.", context: "Linux, Firefox, Android are open source." },
+              { term: "SQL", def: "Structured Query Language — used to communicate with databases.", context: "SELECT, INSERT, UPDATE, DELETE commands." }
+            ]
+          },
+          {
+            category: "Internet Infrastructure",
+            cards: [
+              { term: "Broadband", def: "High-speed internet access including DSL and Cable.", context: "Much faster than old dial-up connections." },
+              { term: "DSL (Digital Subscriber Line)", def: "Internet access through telephone lines at high speed.", context: "Uses existing phone wiring." },
+              { term: "T-1 / T-3 Lines", def: "Dedicated, high-capacity fiber-optic lines used by businesses.", context: "T-3 is significantly faster than T-1." },
+              { term: "Hotspot", def: "A physical location where Wi-Fi access is available.", context: "Coffee shops, airports offer hotspots." },
+              { term: "DNS (Domain Name System)", def: "Translates domain names (google.com) into IP addresses.", context: "The phone book of the Internet." },
+              { term: "FTP (File Transfer Protocol)", def: "Protocol for transferring files between computers over a network.", context: "Used by web developers to upload files." },
+              { term: "TCP/IP", def: "Transmission Control Protocol/Internet Protocol — the foundation of Internet communication.", context: "The rules that govern how data travels online." },
+              { term: "VPN (Virtual Private Network)", def: "Encrypts internet traffic for secure remote access over public internet.", context: "Used to connect offices securely across cities." },
+              { term: "Protocol", def: "A set of rules governing data exchange between devices.", context: "HTTP, FTP, SMTP are all protocols." }
+            ]
+          },
+          {
+            category: "Storage & Data Safety",
+            cards: [
+              { term: "RAID", def: "Redundant Array of Independent Disks — combining drives for data protection.", context: "If one drive fails, data is safe on others." },
+              { term: "Magnetic Tape", def: "Old but reliable media used for large-scale system backups.", context: "Still used in enterprise backup solutions." },
+              { term: "Flash Memory", def: "Solid-state storage with no moving parts — used in USB drives and SSDs.", context: "Fast, durable, and energy efficient." },
+              { term: "Backup", def: "Copying data to a separate location for safety.", context: "Always keep backups of important files." },
+              { term: "Cloud Storage", def: "Storing data on remote servers accessed via the Internet.", context: "Google Drive, Dropbox, OneDrive." },
+              { term: "Drive Failure", def: "When a hard drive stops working, potentially losing all stored data.", context: "RAID protects against single drive failures." }
+            ]
+          },
+          {
+            category: "Multimedia & Imaging",
+            cards: [
+              { term: "Megapixels", def: "Measure of image resolution — millions of pixels in a camera sensor.", context: "12 MP camera = 12 million pixels." },
+              { term: "Optical Zoom", def: "Uses the camera lens for magnification — better quality.", context: "Physically moves lens elements." },
+              { term: "Digital Zoom", def: "Crops and enlarges the image digitally — worse quality.", context: "Just cropping, not true magnification." },
+              { term: "Bitrate", def: "Data transfer rate for audio/video — higher = better quality.", context: "320 kbps MP3 sounds better than 128 kbps." },
+              { term: "MP3", def: "A compressed audio file format.", context: "Smaller files but some quality loss." },
+              { term: "DRM (Digital Rights Management)", def: "Technology to control access to copyrighted digital content.", context: "Can cause files to freeze if unauthorized." },
+              { term: "Codec", def: "Compresses/decompresses audio and video data for efficient storage and streaming.", context: "H.264, H.265, VP9 are video codecs." },
+              { term: "Resize", def: "Changing the dimensions of an image.", context: "Make images smaller for web use." }
+            ]
+          },
+          {
+            category: "Mobile & GPS Technology",
+            cards: [
+              { term: "3G / 4G / 5G", def: "Generations of mobile network standards — each faster than previous.", context: "5G offers speeds up to 10 Gbps." },
+              { term: "Bluetooth", def: "Short-range wireless protocol for connecting peripherals.", context: "Headsets, speakers, keyboards use Bluetooth." },
+              { term: "GPS (Global Positioning System)", def: "Uses satellites and trilateration to determine location.", context: "Determines latitude and longitude coordinates." },
+              { term: "Trilateration", def: "Method of determining position using distances from three satellites.", context: "GPS needs at least 3 satellites for a fix." },
+              { term: "Acquisition Time", def: "How long a GPS device takes to lock onto a satellite signal.", context: "Cold start takes longer than warm start." },
+              { term: "Waypoint", def: "A stored GPS location/coordinate for navigation.", context: "Mark waypoints to remember locations." },
+              { term: "NFC (Near Field Communication)", def: "Very short-range wireless for contactless payments.", context: "Tap your phone to pay." },
+              { term: "Smartphone", def: "A mobile phone with advanced computing capabilities.", context: "Replaced PDAs, cameras, MP3 players." }
+            ]
+          },
+          {
+            category: "Automation & Engineering",
+            cards: [
+              { term: "Automation", def: "The use of programmed machines to perform tasks without human assistance.", context: "Factory robots are examples of automation." },
+              { term: "Computer Aided Manufacturing (CAM)", def: "The use of computers to control production equipment.", context: "CAM works alongside CAD for design-to-production." },
+              { term: "Embedded System", def: "A combination of hardware and software designed to perform a specific task.", context: "Car engine controllers, smart thermostats." },
+              { term: "Encoder", def: "A device that converts mechanical information into electronic signals.", context: "Used in motors and robotics for position tracking." },
+              { term: "Ethernet Network", def: "A high-speed network that links computers together using cables.", context: "Most office LANs use Ethernet." },
+              { term: "Fault Tolerant", def: "The ability of a system to continue functioning even though an error has occurred.", context: "Servers use redundancy for fault tolerance." },
+              { term: "Integrated Circuit", def: "A small chip that has several electronic devices attached to it.", context: "The foundation of all modern electronics." },
+              { term: "Open System", def: "A system that can use many different types of machines and software.", context: "Open systems promote interoperability." },
+              { term: "Oscilloscope", def: "A device that allows the user to view the electrical voltage of a machine.", context: "Used by engineers to diagnose electrical issues." },
+              { term: "Priority Inversion", def: "A delay that occurs when a low-priority task is dealt with before a high-priority task.", context: "A common issue in real-time operating systems." },
+              { term: "Redundancy", def: "The inclusion of duplicate components in a system to maintain production when one fails.", context: "RAID uses redundancy for data protection." },
+              { term: "Reliability", def: "The probability that something will function properly and without any failures.", context: "High reliability = less downtime." },
+              { term: "Processing Speed", def: "A measurement of how quickly a computer can perform tasks.", context: "Measured in GHz for CPUs." }
+            ]
+          },
+          {
+            category: "Collaboration & Project Management",
+            cards: [
+              { term: "Basecamp", def: "A program that organizes projects and can be accessed by multiple users simultaneously.", context: "A popular project management tool." },
+              { term: "Centralize", def: "To bring things from multiple places and make them available in one location.", context: "Cloud storage centralizes file access." },
+              { term: "Color-Coding", def: "Labeling things with different colors in order to tell them apart.", context: "Used in project management to indicate priority." },
+              { term: "Dashboard", def: "A display on a computer showing commonly or recently used files and programs.", context: "Project dashboards show status at a glance." },
+              { term: "Message Board", def: "An online application that displays and organizes messages from users.", context: "Forums are message boards." },
+              { term: "Real Time", def: "Updated or shown at the same time as new information is received.", context: "Chat apps work in real time." },
+              { term: "Telecommute", def: "To work at a location away from a main office by using technology.", context: "VPN and cloud tools enable telecommuting." },
+              { term: "Toggle", def: "To move from one file or setting to another.", context: "Toggle between dark and light mode." },
+              { term: "Tour", def: "A series of web pages that offer information about a product or site.", context: "Onboarding tours guide new users." },
+              { term: "Web-Based", def: "Available on the Internet instead of on a disk.", context: "Google Docs is a web-based application." },
+              { term: "Configure", def: "To modify or arrange something so that it works in a certain way.", context: "Configure network settings for connectivity." },
+              { term: "Component", def: "A part of something bigger.", context: "RAM is a component of a computer." }
+            ]
+          }
+        ]
+      },
+      phase3: {
+        title: "Book 3: Enterprise & Security",
+        description: "OS ecosystems, cybersecurity, cloud computing, and IT careers.",
+        topics: [
+          {
+            category: "Operating Systems",
+            cards: [
+              { term: "Mac (Apple / macOS)", def: "Renowned for prepress capabilities with superior color matching for print.", context: "Hardware and software are tightly integrated." },
+              { term: "PC (Windows)", def: "Dominant in general business and gaming — highly customizable.", context: "Known for video subsystems and software variety." },
+              { term: "Linux", def: "An open source OS with free/modifiable code. Uses distributions (distros).", context: "Ubuntu, Fedora, Debian are popular distros." },
+              { term: "Terminal / Command Line", def: "Text-based interface for interacting with the OS by typing commands.", context: "Linux often uses terminal instead of GUI." },
+              { term: "Samba", def: "Software allowing Linux to share files with Windows networks.", context: "Enables cross-platform file sharing." },
+              { term: "Distribution (Distro)", def: "A version of Linux packaged with specific tools and desktop environment.", context: "Ubuntu is beginner-friendly, Arch is advanced." },
+              { term: "Prepress", def: "The process of preparing digital files for professional printing.", context: "Mac excels at color matching for prepress." },
+              { term: "Color Matching", def: "Ensuring screen colors accurately represent printed colors.", context: "Critical for graphic designers and publishers." },
+              { term: "Driver", def: "Software that controls and communicates with hardware devices.", context: "Each device needs a compatible driver." },
+              { term: "Boot / Booting", def: "The process of starting up a computer and loading the OS.", context: "BIOS runs first, then loads the OS." }
+            ]
+          },
+          {
+            category: "Malware & Threats",
+            cards: [
+              { term: "Malware", def: "Malicious software designed to damage or gain unauthorized access.", context: "Umbrella term for all harmful software." },
+              { term: "Virus", def: "Malware that attaches to a host file and replicates when the file is executed.", context: "Requires user action (opening a file) to spread." },
+              { term: "Worm", def: "Malware that replicates itself across a network WITHOUT needing a host file.", context: "Spreads automatically — no user action needed." },
+              { term: "Trojan Horse", def: "Malware disguised as legitimate software to trick users into installing it.", context: "Does not replicate but opens backdoors." },
+              { term: "Spyware", def: "Software that secretly gathers user information.", context: "Tracking cookies, screen recorders." },
+              { term: "Keylogger", def: "A type of spyware that records keystrokes to steal passwords.", context: "Captures everything you type." },
+              { term: "Rootkit", def: "Malware buried deep in the OS to hide other malware and grant admin access.", context: "Extremely difficult to detect and remove." },
+              { term: "Ransomware", def: "Malware that encrypts your files and demands payment to unlock them.", context: "WannaCry and Petya are famous examples." },
+              { term: "Adware", def: "Software that automatically displays or downloads advertisements.", context: "Often bundled with free software." },
+              { term: "Botnet", def: "A network of infected computers controlled remotely by hackers.", context: "Used for DDoS attacks and spam." }
+            ]
+          },
+          {
+            category: "Attack Vectors & Social Engineering",
+            cards: [
+              { term: "Phishing", def: "Deceptive emails pretending to be trustworthy entities to steal credentials.", context: "Fake 'bank' emails asking for your password." },
+              { term: "Pharming", def: "Redirecting traffic from a legitimate website to a fake one.", context: "Even if you type the correct URL." },
+              { term: "Social Engineering", def: "Manipulating people into giving up confidential information.", context: "Exploits human psychology, not technology." },
+              { term: "DDoS Attack", def: "Distributed Denial of Service — overwhelming a server with traffic to crash it.", context: "Uses botnets to flood servers." },
+              { term: "Man-in-the-Middle", def: "Attacker secretly relays/alters communication between two parties.", context: "Common on unsecured public Wi-Fi." },
+              { term: "Brute Force Attack", def: "Trying every possible password combination until finding the correct one.", context: "Strong passwords resist brute force." },
+              { term: "Zero-Day Exploit", def: "Attacking a software vulnerability before developers know about it.", context: "No patch exists yet — extremely dangerous." },
+              { term: "SQL Injection", def: "Inserting malicious SQL code through web input fields to manipulate databases.", context: "Can expose or delete entire databases." }
+            ]
+          },
+          {
+            category: "Cyber Defense",
+            cards: [
+              { term: "Firewall", def: "A barrier inspecting network traffic and blocking unauthorized access.", context: "Can be hardware (router) or software (Windows Firewall)." },
+              { term: "Antivirus", def: "Software that scans files for known malware 'signatures'.", context: "Norton, McAfee, Kaspersky, Windows Defender." },
+              { term: "Encryption", def: "Encoding information so only authorized parties can access it.", context: "HTTPS, SSL/TLS, AES are encryption standards." },
+              { term: "Audit Log", def: "A digital trail recording who accessed what data for forensic analysis.", context: "Essential for compliance and investigations." },
+              { term: "Two-Factor Authentication (2FA)", def: "Requiring two forms of verification: password + another code.", context: "Phone SMS, authenticator app, or hardware key." },
+              { term: "Biometrics", def: "Using body parts for security verification.", context: "Fingerprint, face scan, iris recognition." },
+              { term: "VPN for Security", def: "Creates an encrypted tunnel for all internet traffic.", context: "Hides IP address and encrypts data." },
+              { term: "Patch / Update", def: "Software fix released to correct bugs or security vulnerabilities.", context: "Always install security patches promptly!" },
+              { term: "Strong Password", def: "A password using mix of uppercase, lowercase, numbers, and symbols.", context: "Minimum 12 characters for good security." },
+              { term: "Backup Strategy", def: "3-2-1 Rule: 3 copies, 2 different media, 1 offsite.", context: "Protects against ransomware and hardware failure." }
+            ]
+          },
+          {
+            category: "Cloud & Emerging Tech",
+            cards: [
+              { term: "Cloud Computing", def: "Delivering computing services (servers, storage, apps) over the Internet.", context: "AWS, Azure, Google Cloud are providers." },
+              { term: "SaaS (Software as a Service)", def: "Accessing applications online without installing them locally.", context: "Gmail, Google Docs, Salesforce." },
+              { term: "IaaS (Infrastructure as a Service)", def: "Renting virtual servers and storage from cloud providers.", context: "AWS EC2, Azure Virtual Machines." },
+              { term: "PaaS (Platform as a Service)", def: "Cloud platform for developing and deploying applications.", context: "Google App Engine, Heroku." },
+              { term: "Scalability", def: "The ability to easily increase computing resources as demand grows.", context: "Cloud makes scaling up (or down) easy." },
+              { term: "Virtualization", def: "Creating virtual versions of hardware, OS, or storage.", context: "Run multiple OS on one physical machine." },
+              { term: "IoT (Internet of Things)", def: "Network of physical devices connected to the Internet.", context: "Smart thermostats, wearables, sensors." },
+              { term: "AI (Artificial Intelligence)", def: "Computer systems performing tasks that normally require human intelligence.", context: "Machine learning, natural language processing." },
+              { term: "Big Data", def: "Extremely large datasets that need special tools to analyze.", context: "Too big for traditional databases." },
+              { term: "Blockchain", def: "A decentralized, distributed ledger recording transactions securely.", context: "Bitcoin and cryptocurrencies use blockchain." }
+            ]
+          },
+          {
+            category: "Health IT & Specialized Systems",
+            cards: [
+              { term: "EHR (Electronic Health Record)", def: "Digital version of a patient's paper chart.", context: "Replaces paper medical records." },
+              { term: "Interoperability", def: "The ability of different IT systems to communicate and exchange data.", context: "Challenge: getting hospital systems to talk." },
+              { term: "HIPAA", def: "Health Insurance Portability and Accountability Act — protects patient data.", context: "US law for healthcare data privacy." },
+              { term: "Telemedicine", def: "Delivering healthcare services remotely via technology.", context: "Video calls with doctors." },
+              { term: "Actuator", def: "A motor or mechanism that moves or controls a robotic system.", context: "Robot arms use hydraulic actuators." },
+              { term: "Embedded System", def: "A computer system designed for a specific function within a larger system.", context: "Car engine controllers, smart thermostats." }
+            ]
+          },
+          {
+            category: "IT Careers & Admin",
+            cards: [
+              { term: "System Administrator (SysAdmin)", def: "Responsible for upkeep, configuration, and operation of computer systems.", context: "Creates backups, manages permissions, performance tuning." },
+              { term: "Web Developer", def: "Programmer creating applications for the World Wide Web.", context: "Uses HTML, CSS, JavaScript, and frameworks." },
+              { term: "Help Desk Technician", def: "Provides first-line technical support and assistance to users.", context: "The first person you call when something breaks." },
+              { term: "Database Administrator (DBA)", def: "Responsible for performance, integrity, and security of databases.", context: "Manages SQL servers and data backups." },
+              { term: "Network Engineer", def: "Designs, implements, and manages computer networks.", context: "Configures routers, switches, and firewalls." },
+              { term: "Security Analyst", def: "Monitors and protects an organization's IT infrastructure from threats.", context: "Investigates security breaches and incidents." },
+              { term: "User Permissions", def: "Access rights assigned to users determining what they can do.", context: "Admin, Read-Only, Write access levels." },
+              { term: "Performance Tuning", def: "Optimizing system settings to improve speed and efficiency.", context: "Defragmenting, clearing cache, upgrading RAM." },
+              { term: "Backup Schedule", def: "Regular automated copying of data for disaster recovery.", context: "Daily, weekly, or continuous backups." },
+              { term: "Teleworking / Remote Work", def: "Working from a location other than the main office using technology.", context: "VPN and cloud tools enable teleworking." }
+            ]
+          },
+          {
+            category: "Virus Types & Behavior",
+            cards: [
+              { term: "Anti-Antivirus Virus", def: "A computer virus that attacks and often disables anti-virus software.", context: "First disables protection, then attacks." },
+              { term: "Overwriting Virus", def: "A virus that copies its code over and destroys the files of the original data.", context: "Permanently destroys host file content." },
+              { term: "Resident Virus", def: "A virus that becomes part of a file or disk drive but does nothing until activated by a trigger event.", context: "Stays dormant until triggered." },
+              { term: "Resident Extension", def: "An add-on to a virus that causes it to become a part of the host computer's operating system.", context: "Makes the virus harder to remove." },
+              { term: "Replicate", def: "To make copies of oneself — how viruses and worms spread.", context: "Worms replicate across networks automatically." },
+              { term: "Host", def: "A computer system that has a computer virus attached to it.", context: "Viruses need a host file to execute." },
+              { term: "Imbed", def: "To become a part of something — how viruses attach to files.", context: "Viruses imbed themselves into executable files." },
+              { term: "Infect", def: "To contaminate a computer with a virus.", context: "Opening malicious email attachments can infect a PC." },
+              { term: "Piggyback", def: "To gain unauthorized access to a computer system by taking advantage of the owner's legitimate connection.", context: "Piggybacking on an open Wi-Fi network." },
+              { term: "False Negative", def: "When anti-virus software incorrectly indicates that an infected file is clean.", context: "Dangerous — the virus goes undetected." },
+              { term: "False Positive", def: "When anti-virus software incorrectly indicates that a clean file has been infected.", context: "Annoying but safer than a false negative." },
+              { term: "Sweep", def: "To search a computer system for computer viruses.", context: "Run a full system sweep weekly." },
+              { term: "Quarantine", def: "To place a suspicious file in complete isolation where it cannot access or infect anything else.", context: "Antivirus quarantines threats before deletion." }
+            ]
+          },
+          {
+            category: "Identity Theft & Cyber Crime",
+            cards: [
+              { term: "Identity Theft", def: "Stealing another person's personal information and using it for personal gain.", context: "Can result in financial loss and credit damage." },
+              { term: "Card Scanning", def: "Capturing the personal information stored on credit cards, debit cards, or passports.", context: "Skimmers on ATMs perform card scanning." },
+              { term: "Cyber Criminal", def: "A person who uses computers and the Internet to commit crimes such as identity theft and fraud.", context: "Cyber crime is a growing global threat." },
+              { term: "Fraud", def: "An action that results in the loss of another person's property.", context: "Online fraud includes fake shopping sites." },
+              { term: "Pretexting", def: "Tricking people into giving away personal information over the phone.", context: "A form of social engineering via phone calls." },
+              { term: "Egress Filter", def: "A filter that prevents harmful software from leaving a network.", context: "Stops data from being sent to attackers." },
+              { term: "Ingress Filter", def: "A filter that prevents harmful software from entering a network.", context: "First line of defense at network boundary." },
+              { term: "PCI Compliance", def: "Upholding certain security standards for accepting credit and other payment cards.", context: "Required for all businesses accepting card payments." },
+              { term: "Trust Logo", def: "A seal on a web page meaning the security of information is assured by an accredited company.", context: "VeriSign and Norton trust logos build customer confidence." },
+              { term: "Web Page Analysis", def: "A process to determine the security of a website to help users know if it is safe.", context: "Browser security scanners perform web page analysis." }
+            ]
+          },
+          {
+            category: "Health IT Systems",
+            cards: [
+              { term: "ADM (Automated Dispensing Machine)", def: "A hospital machine that measures out specific amounts of medication into containers.", context: "Reduces medication errors in hospitals." },
+              { term: "Bar Coding (Medical)", def: "A system where doctors scan medicines and match them to patients.", context: "Prevents giving wrong medicine to patients." },
+              { term: "CDSS (Clinical Decision Support System)", def: "A system that helps doctors diagnose problems and suggests treatment options.", context: "AI-assisted medical decision making." },
+              { term: "CPOE (Computerized Provider Order Entry)", def: "A system that lets a doctor fill out electronic orders.", context: "Replaces handwritten prescriptions." },
+              { term: "EMM (Electronic Materials Management)", def: "A system that helps hospitals keep track of medications and medical supplies.", context: "Inventory management for healthcare." },
+              { term: "PACS (Picture Archiving & Communications)", def: "A system that captures and stores medical images from different sources.", context: "X-rays, MRIs stored digitally in PACS." },
+              { term: "Implanted Microchip", def: "A tiny device in a person's body that releases specific amounts of medicine.", context: "Controlled drug delivery technology." },
+              { term: "Lab-on-a-Chip", def: "A tiny device that holds cells and fluid that a doctor can analyze easily.", context: "Miniaturized laboratory for quick testing." },
+              { term: "Microrobotic Tweezers", def: "Very tiny tweezers that allow a doctor to operate in extremely small or delicate areas.", context: "Used in microsurgery and cell manipulation." },
+              { term: "Optic Scanner (Medical)", def: "A device that reads and records identification labels on medications.", context: "Ensures correct medication administration." }
+            ]
+          },
+          {
+            category: "Cloud Infrastructure & Services",
+            cards: [
+              { term: "CDN (Content Delivery Network)", def: "A system of computers on a network containing copies of data that nearby users can access.", context: "Netflix uses CDNs to stream videos faster." },
+              { term: "Private Cloud", def: "A cloud service offered to specific users who have purchased it, not available publicly.", context: "Banks use private clouds for security." },
+              { term: "Public Cloud", def: "A cloud service offered for any users on the Internet.", context: "AWS, Google Cloud are public clouds." },
+              { term: "Deployment", def: "Introducing new software into a group of hardware.", context: "Software deployment can be manual or automated." },
+              { term: "Elasticity", def: "A computer system's ability to gain or lose resources as a user sees fit.", context: "Cloud elasticity handles traffic spikes." },
+              { term: "Pay As You Go", def: "A model for payment where customers pay according to how much they use a resource.", context: "Most cloud services use pay-as-you-go pricing." },
+              { term: "Utility Computing", def: "A way of selling computer use as a metered service like water and electricity.", context: "You pay only for what you consume." },
+              { term: "Free Software License", def: "A license that allows users to change and distribute programs.", context: "GPL is a common free software license." },
+              { term: "Vendor", def: "Someone who distributes programs and utilities.", context: "Microsoft is a major software vendor." },
+              { term: "Security Software", def: "Software that keeps a computer safe from threats such as viruses and cyber crimes.", context: "Antivirus, firewalls, anti-spyware." },
+              { term: "Virus Removal Software", def: "Software that destroys computer viruses, removing them from infected files.", context: "Malwarebytes is popular virus removal software." }
+            ]
+          },
+          {
+            category: "IT Careers & Documentation",
+            cards: [
+              { term: "Cover Letter", def: "A document explaining why a person is applying for a job and why they are qualified.", context: "Accompanies a resume in job applications." },
+              { term: "Resume", def: "A document showing a person's education, work history and qualifications for job applications.", context: "Keep it concise — usually 1-2 pages." },
+              { term: "Duty", def: "A task that someone is responsible for completing at a job.", context: "Job descriptions list duties and responsibilities." },
+              { term: "File Archiving", def: "The process of organizing computer files in an orderly way for easy retrieval.", context: "Good archiving prevents data loss." },
+              { term: "Install", def: "To add a new component or program to a computer or system.", context: "Install software from trusted sources only." },
+              { term: "Purge", def: "To delete files or data from a computer.", context: "Purge old data to free up storage space." },
+              { term: "Troubleshooting", def: "The process of identifying and fixing technical problems.", context: "Step 1: Always check if it is plugged in." },
+              { term: "Programmer", def: "Someone who writes computer programs.", context: "Programmers use languages like Python, Java, C++." },
+              { term: "User-Friendly", def: "Easy to access and use, requiring minimal technical knowledge.", context: "Apple products are known for being user-friendly." },
+              { term: "Back End", def: "Work that occurs at the end of a project or in server-side processing.", context: "Back-end developers work with databases and servers." },
+              { term: "Interactive", def: "Software or content that responds to a user's commands.", context: "Interactive websites engage users more effectively." }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // EXAM QUESTIONS - 200+ questions
+    // =========================================================================
+    const EXAM_QUESTIONS = [
+      // --- HARDWARE ---
+      { q: "Which component is considered the 'brain' of the computer?", a: "CPU", opts: ["Hard Drive", "RAM", "CPU", "Motherboard"] },
+      { q: "What does RAM stand for?", a: "Random Access Memory", opts: ["Read Access Memory", "Random Access Memory", "Run Active Memory", "Real Action Mode"] },
+      { q: "Which memory is volatile (loses data when power is off)?", a: "RAM", opts: ["ROM", "RAM", "HDD", "Flash"] },
+      { q: "What is the main circuit board called?", a: "Motherboard", opts: ["Fatherboard", "Motherboard", "Main Deck", "System Chip"] },
+      { q: "Which device is an INPUT device?", a: "Microphone", opts: ["Speaker", "Monitor", "Printer", "Microphone"] },
+      { q: "Which device is an OUTPUT device?", a: "Projector", opts: ["Scanner", "Projector", "Webcam", "Keyboard"] },
+      { q: "What is the function of the Power Supply Unit (PSU)?", a: "Convert AC to DC", opts: ["Convert DC to AC", "Convert AC to DC", "Store Data", "Cool the CPU"] },
+      { q: "Which port is most commonly used for connecting peripherals today?", a: "USB", opts: ["PS/2", "Parallel", "USB", "Serial"] },
+      { q: "Which computer type is typically used for large-scale data processing in banks?", a: "Mainframe", opts: ["Workstation", "Mainframe", "Laptop", "PDA"] },
+      { q: "What does the 'clock speed' of a CPU measure?", a: "Cycles per second", opts: ["Data transfer", "Cycles per second", "Power consumption", "Heat generation"] },
+      { q: "What is a 'driver' in computing?", a: "Software that controls hardware", opts: ["A person who fixes PCs", "Software that controls hardware", "The power button", "A type of virus"] },
+      { q: "Which is a permanent storage device?", a: "Hard Drive", opts: ["RAM", "Cache", "Hard Drive", "Register"] },
+      { q: "One Gigabyte is approximately how many Megabytes?", a: "1000", opts: ["10", "100", "1000", "10000"] },
+      { q: "What does 'Resolution' refer to?", a: "Number of pixels", opts: ["Speed of CPU", "Number of pixels", "Internet speed", "Sound volume"] },
+      { q: "What is the purpose of a Heat Sink?", a: "Draw heat away from CPU", opts: ["Store data permanently", "Connect to wireless", "Draw heat away from CPU", "Power the fan"] },
+      { q: "What is an Expansion Card?", a: "Extra board adding functionality to motherboard", opts: ["A type of USB", "Extra board adding functionality to motherboard", "A bigger RAM stick", "External hard drive"] },
+      { q: "What does BIOS stand for?", a: "Basic Input/Output System", opts: ["Binary Input/Output System", "Basic Input/Output System", "Basic Internet Operating System", "Broad Internal OS"] },
+      { q: "A workstation is designed for what?", a: "Powerful specialized tasks like CAD", opts: ["Basic word processing", "Playing music", "Powerful specialized tasks like CAD", "Sending emails"] },
+      { q: "What is a Touch Screen?", a: "Monitor allowing direct finger interaction", opts: ["A special keyboard", "Monitor allowing direct finger interaction", "A type of mouse", "A sound output device"] },
+      { q: "What does SSD stand for?", a: "Solid State Drive", opts: ["System Storage Device", "Solid State Drive", "Super Speed Disk", "Software System Data"] },
+      // --- OS & SOFTWARE ---
+      { q: "What does GUI stand for?", a: "Graphical User Interface", opts: ["General User Internet", "Graphical User Interface", "Global Unit Interface", "Gaming User Interaction"] },
+      { q: "Linux is an example of what kind of software?", a: "Open Source", opts: ["Proprietary", "Open Source", "Trialware", "Shareware"] },
+      { q: "Which is NOT an Operating System?", a: "Google Chrome", opts: ["Windows", "Linux", "Google Chrome", "macOS"] },
+      { q: "What does 'Extension' refer to in filenames (e.g., .docx)?", a: "File type", opts: ["File size", "File type", "File creator", "File date"] },
+      { q: "What implies that software is 'Beta'?", a: "It is in testing phase", opts: ["It is the final version", "It is broken", "It is in testing phase", "It is for sale"] },
+      { q: "Which application is best for calculations and charts?", a: "Spreadsheet", opts: ["Word Processor", "Database", "Spreadsheet", "Browser"] },
+      { q: "What is the 'Kernel'?", a: "The core of the OS", opts: ["The CPU", "The core of the OS", "A type of memory", "An antivirus"] },
+      { q: "To 'boot' a computer means to...", a: "Start it up", opts: ["Kick it", "Start it up", "Shut it down", "Install software"] },
+      { q: "What is a Macro?", a: "Saved sequence of commands to automate tasks", opts: ["A type of virus", "Saved sequence of commands to automate tasks", "A large file", "A screen resolution"] },
+      { q: "Mac computers are traditionally preferred for what?", a: "Prepress and color matching for print", opts: ["Gaming", "Prepress and color matching for print", "Server management", "Coding only"] },
+      { q: "What is Samba in Linux?", a: "Software for sharing files with Windows networks", opts: ["A dance program", "Software for sharing files with Windows networks", "A Linux game", "A terminal command"] },
+      { q: "A Linux 'Distribution' is...", a: "A version of Linux with specific tools packaged", opts: ["A CD drive", "A version of Linux with specific tools packaged", "A network protocol", "A type of RAM"] },
+      { q: "What is a Template?", a: "Pre-designed document structure to save time", opts: ["A virus scanner", "Pre-designed document structure to save time", "A type of monitor", "An OS feature"] },
+      // --- NETWORKING ---
+      { q: "What does LAN stand for?", a: "Local Area Network", opts: ["Long Area Network", "Local Area Network", "Linked Access Node", "Linear Action Net"] },
+      { q: "Which device connects a home network to the Internet?", a: "Router", opts: ["Switch", "Hub", "Router", "Sound Card"] },
+      { q: "What does DHCP do?", a: "Assigns IP addresses automatically", opts: ["Blocks viruses", "Assigns IP addresses automatically", "Translates URLs", "Connects to Wi-Fi"] },
+      { q: "Which cable is commonly used for wired LANs?", a: "Ethernet (CAT5/6)", opts: ["HDMI", "USB", "Ethernet (CAT5/6)", "VGA"] },
+      { q: "What is 'Bandwidth'?", a: "Data transfer capacity", opts: ["Width of the cable", "Data transfer capacity", "Wireless range", "Signal strength"] },
+      { q: "What is a 'Server'?", a: "A computer providing services to others", opts: ["A person serving IT", "A computer providing services to others", "A web browser", "A hard drive"] },
+      { q: "Which protocol is used for sending emails?", a: "SMTP", opts: ["HTTP", "FTP", "SMTP", "DHCP"] },
+      { q: "What does WLAN stand for?", a: "Wireless Local Area Network", opts: ["Wide Local Area Network", "Wireless Local Area Network", "Wired Local Area Node", "Web Linked Access Net"] },
+      { q: "Which device forwards packets between different networks?", a: "Router", opts: ["Hub", "Switch", "Router", "Repeater"] },
+      { q: "What translates 'google.com' into an IP address?", a: "DNS", opts: ["GPS", "DNS", "HTML", "USB"] },
+      { q: "What does HTML stand for?", a: "HyperText Markup Language", opts: ["High Tech Multi Language", "HyperText Markup Language", "Home Tool Markup Language", "HyperTransfer Make Link"] },
+      { q: "What is a 'URL'?", a: "Web address", opts: ["Web address", "Email title", "Network cable", "Software license"] },
+      { q: "What does the 's' in HTTPS stand for?", a: "Secure", opts: ["System", "Standard", "Secure", "Speed"] },
+      { q: "What is a 'Cookie' in web browsing?", a: "Small text file storing user data", opts: ["A virus", "Small text file storing user data", "A browser plugin", "A type of password"] },
+      { q: "What is 'ISP'?", a: "Internet Service Provider", opts: ["Internal Service Protocol", "Internet Service Provider", "International Standard Port", "Input System Process"] },
+      { q: "What is 'Cloud Computing' typically refer to?", a: "Services hosted over the Internet", opts: ["Weather prediction", "Services hosted over the Internet", "Wireless keyboards", "Screen savers"] },
+      { q: "What is the unique hardware address of a network card?", a: "MAC Address", opts: ["IP Address", "MAC Address", "URL", "DNS"] },
+      { q: "What is a Modem?", a: "Converts digital to analog signals and vice versa", opts: ["A type of monitor", "Converts digital to analog signals and vice versa", "A wireless router", "An OS"] },
+      { q: "What is Broadband?", a: "High-speed internet access (DSL, Cable)", opts: ["A wide monitor", "High-speed internet access (DSL, Cable)", "A type of RAM", "A network protocol"] },
+      { q: "T-1 and T-3 lines are used by whom?", a: "Businesses for dedicated high-speed connections", opts: ["Home users only", "Businesses for dedicated high-speed connections", "Only government", "Only hospitals"] },
+      { q: "What is a Hotspot?", a: "A location where Wi-Fi is available", opts: ["A virus", "A location where Wi-Fi is available", "A type of CPU", "A printer"] },
+      { q: "What does FTP stand for?", a: "File Transfer Protocol", opts: ["Fast Transfer Process", "File Transfer Protocol", "Full Text Program", "Final Track Path"] },
+      { q: "What does VPN stand for?", a: "Virtual Private Network", opts: ["Very Private Network", "Virtual Private Network", "Visual Protocol Node", "Video Processing Net"] },
+      { q: "What is TCP/IP?", a: "The foundation protocols of Internet communication", opts: ["A type of cable", "The foundation protocols of Internet communication", "An email client", "A programming language"] },
+      { q: "What protocol is used for receiving emails?", a: "POP3", opts: ["SMTP", "POP3", "FTP", "HTTP"] },
+      { q: "A Domain Name is...", a: "The part of a web/email address like company.com", opts: ["Your password", "The part of a web/email address like company.com", "The IP address", "The browser name"] },
+      { q: "What does 'Power Cycle' mean?", a: "Turn a device off and on again", opts: ["Delete all data", "Turn a device off and on again", "Install updates", "Run antivirus"] },
+      // --- SECURITY ---
+      { q: "What is 'Phishing'?", a: "Fake emails stealing info", opts: ["Fishing game", "Fake emails stealing info", "Deleting files", "Installing hardware"] },
+      { q: "Which malware locks your files and demands money?", a: "Ransomware", opts: ["Spyware", "Ransomware", "Adware", "Worm"] },
+      { q: "What is the difference between a Virus and a Worm?", a: "Worms spread automatically without a host file", opts: ["Viruses spread automatically", "Worms spread automatically without a host file", "Viruses are hardware", "Worms are harmless"] },
+      { q: "What does a Firewall do?", a: "Blocks unauthorized access", opts: ["Cools the CPU", "Blocks unauthorized access", "Speeds up internet", "Deletes viruses"] },
+      { q: "What is 'Encryption'?", a: "Scrambling data for security", opts: ["Deleting data", "Scrambling data for security", "Copying data", "Compressing data"] },
+      { q: "Which is a strong password?", a: "Tr0ub4dor&3", opts: ["password123", "admin", "Tr0ub4dor&3", "12345678"] },
+      { q: "What is 'Two-Factor Authentication'?", a: "Password + Another code", opts: ["Two passwords", "Password + Another code", "Two users", "Fingerprint only"] },
+      { q: "What is a 'Trojan Horse'?", a: "Malware disguised as good software", opts: ["A slow computer", "Malware disguised as good software", "A hardware virus", "An antivirus"] },
+      { q: "What is 'Spyware'?", a: "Software gathering secret info", opts: ["Software gathering secret info", "Software for webcams", "A type of mouse", "A game"] },
+      { q: "What is a Rootkit?", a: "Malware hiding deep in OS granting admin access", opts: ["A root folder", "Malware hiding deep in OS granting admin access", "A Linux tool", "An antivirus"] },
+      { q: "What is Pharming?", a: "Redirecting traffic to a fake website", opts: ["Growing food online", "Redirecting traffic to a fake website", "A type of backup", "A programming method"] },
+      { q: "What is a Keylogger?", a: "Records keystrokes to steal passwords", opts: ["A type of keyboard", "Records keystrokes to steal passwords", "A lock on a laptop", "A login screen"] },
+      { q: "What is Social Engineering?", a: "Manipulating people to give up confidential info", opts: ["Building social media", "Manipulating people to give up confidential info", "A programming language", "Network engineering"] },
+      { q: "What is a DDoS attack?", a: "Overwhelming a server with traffic to crash it", opts: ["Downloading data", "Overwhelming a server with traffic to crash it", "Deleting files", "A backup method"] },
+      { q: "What is a Botnet?", a: "Network of infected computers controlled by hackers", opts: ["A chatbot", "Network of infected computers controlled by hackers", "A LAN", "A type of router"] },
+      { q: "What is an Audit Log?", a: "Digital trail recording who accessed what data", opts: ["A music playlist", "Digital trail recording who accessed what data", "An error message", "An OS setting"] },
+      { q: "What is Biometrics?", a: "Using body parts for security (fingerprint, face)", opts: ["A type of software", "Using body parts for security (fingerprint, face)", "A biology class", "A database type"] },
+      { q: "What is Zero-Day Exploit?", a: "Attacking a vulnerability before a patch exists", opts: ["Day one of using software", "Attacking a vulnerability before a patch exists", "Resetting a computer", "A holiday"] },
+      { q: "What is SQL Injection?", a: "Inserting malicious SQL to manipulate databases", opts: ["A medical procedure", "Inserting malicious SQL to manipulate databases", "Adding SQL to a webpage", "A backup method"] },
+      // --- PROGRAMMING & DATABASES ---
+      { q: "What does SQL stand for?", a: "Structured Query Language", opts: ["Standard Question List", "Structured Query Language", "System Quality Level", "Simple Query Logic"] },
+      { q: "In a database, what is a 'row' usually called?", a: "Record", opts: ["Field", "Record", "Table", "Cell"] },
+      { q: "In a database, what is a 'column' usually called?", a: "Field", opts: ["Record", "Field", "Key", "Form"] },
+      { q: "What is a 'Primary Key'?", a: "Unique identifier for a record", opts: ["The first password", "Unique identifier for a record", "The main admin", "A type of SQL"] },
+      { q: "What converts source code into machine code?", a: "Compiler", opts: ["Word Processor", "Compiler", "Driver", "Zipper"] },
+      { q: "What is 'Binary' code?", a: "0s and 1s", opts: ["English text", "0s and 1s", "Hexadecimal", "Java code"] },
+      { q: "What is Machine Code?", a: "Binary language the CPU directly executes", opts: ["Human-readable code", "Binary language the CPU directly executes", "JavaScript", "A virus"] },
+      { q: "What is the difference between a Compiler and Interpreter?", a: "Compiler translates all at once, Interpreter line by line", opts: ["No difference", "Compiler translates all at once, Interpreter line by line", "Compiler is faster always", "Interpreter only works with Java"] },
+      { q: "What is an Algorithm?", a: "Step-by-step instructions to solve a problem", opts: ["A fast computer", "Step-by-step instructions to solve a problem", "A programming language", "A hard drive error"] },
+      { q: "Which language is used for styling web pages?", a: "CSS", opts: ["HTML", "CSS", "SQL", "Python"] },
+      { q: "What is Assembly Language?", a: "Low-level language close to machine code", opts: ["A high-level language", "Low-level language close to machine code", "A database language", "A scripting language"] },
+      { q: "What is Source Code?", a: "Human-readable code written by programmers", opts: ["Machine code", "Human-readable code written by programmers", "Encrypted files", "A type of virus"] },
+      { q: "What is a Bug?", a: "Error in a program", opts: ["Insect in case", "Error in a program", "A feature", "A virus"] },
+      // --- CLOUD & MODERN ---
+      { q: "What does 'SaaS' stand for?", a: "Software as a Service", opts: ["Storage as a Service", "System as a Service", "Software as a Service", "Sales as a System"] },
+      { q: "What is IaaS?", a: "Infrastructure as a Service — renting virtual servers", opts: ["Internet as a Service", "Infrastructure as a Service — renting virtual servers", "Information as a System", "Input as a Service"] },
+      { q: "What is PaaS?", a: "Platform as a Service for developing apps", opts: ["Password as a Service", "Platform as a Service for developing apps", "Printing as a System", "Protocol as a Service"] },
+      { q: "What is Scalability?", a: "Ability to easily increase resources as demand grows", opts: ["Making things smaller", "Ability to easily increase resources as demand grows", "A type of chart", "A security protocol"] },
+      { q: "What does 'IoT' stand for?", a: "Internet of Things", opts: ["Input of Text", "Internet of Things", "Internal of Tech", "Image of Time"] },
+      { q: "What is Virtualization?", a: "Creating virtual versions of hardware or OS", opts: ["Virtual reality games", "Creating virtual versions of hardware or OS", "A type of backup", "An encryption method"] },
+      { q: "What is Blockchain?", a: "Decentralized ledger recording transactions securely", opts: ["A firewall", "Decentralized ledger recording transactions securely", "A type of cable", "A programming language"] },
+      { q: "What is Big Data?", a: "Extremely large datasets needing special tools to analyze", opts: ["A big hard drive", "Extremely large datasets needing special tools to analyze", "A type of font", "High resolution images"] },
+      { q: "What is EHR?", a: "Electronic Health Record — digital patient chart", opts: ["Encrypted Hard Reset", "Electronic Health Record — digital patient chart", "External Hardware Reader", "Email Header Record"] },
+      { q: "What is Interoperability?", a: "Ability of different IT systems to exchange data", opts: ["International operations", "Ability of different IT systems to exchange data", "Internet speed", "A type of encryption"] },
+      // --- PERFORMANCE & STORAGE ---
+      { q: "What is Bus Speed?", a: "How fast CPU communicates with RAM (MHz)", opts: ["Speed of a bus", "How fast CPU communicates with RAM (MHz)", "Internet speed", "Hard drive speed"] },
+      { q: "What is Virtual Memory?", a: "Hard drive space used as temporary RAM when RAM is full", opts: ["Virtual reality memory", "Hard drive space used as temporary RAM when RAM is full", "Cloud storage", "Extra GPU memory"] },
+      { q: "What is Cache Memory?", a: "Small fast memory near CPU for frequently used data", opts: ["Money stored online", "Small fast memory near CPU for frequently used data", "Hard drive space", "A type of RAM"] },
+      { q: "What is RAID?", a: "Combining multiple drives for data redundancy", opts: ["A virus attack", "Combining multiple drives for data redundancy", "A type of cable", "A backup schedule"] },
+      { q: "What is Latency?", a: "Time delay between request and data transfer start", opts: ["Internet speed", "Time delay between request and data transfer start", "The distance to a server", "File size"] },
+      { q: "What is Flash Memory?", a: "Solid-state storage with no moving parts", opts: ["Camera flash", "Solid-state storage with no moving parts", "A type of RAM", "Temporary memory"] },
+      { q: "What is DIMM?", a: "Dual Inline Memory Module — modern 64-bit RAM", opts: ["A dim screen", "Dual Inline Memory Module — modern 64-bit RAM", "A type of cable", "A display port"] },
+      // --- MULTIMEDIA ---
+      { q: "What measures camera image clarity?", a: "Megapixels", opts: ["Hertz", "Megapixels", "Bytes", "Bitrate"] },
+      { q: "Optical Zoom vs Digital Zoom: which is better quality?", a: "Optical Zoom", opts: ["Digital Zoom", "Optical Zoom", "Both equal", "Neither"] },
+      { q: "What is Bitrate?", a: "Data transfer rate — higher = better quality", opts: ["Screen brightness", "Data transfer rate — higher = better quality", "Hard drive speed", "CPU power"] },
+      { q: "What is DRM?", a: "Digital Rights Management — controls access to copyrighted content", opts: ["A display port", "Digital Rights Management — controls access to copyrighted content", "A disk format", "A network protocol"] },
+      { q: "What does Bluetooth do?", a: "Short-range wireless connection for peripherals", opts: ["Long-range internet", "Short-range wireless connection for peripherals", "Cleans teeth", "A type of virus"] },
+      { q: "GPS uses what method to determine location?", a: "Trilateration using satellites", opts: ["Cell towers only", "Trilateration using satellites", "Bluetooth beacons", "Internet ping"] },
+      { q: "What is NFC?", a: "Near Field Communication for contactless payments", opts: ["Not For Computers", "Near Field Communication for contactless payments", "Network File Copy", "New Firmware Check"] },
+      // --- IT CAREERS ---
+      { q: "Who manages day-to-day operations of a network?", a: "System Administrator", opts: ["Web Developer", "System Administrator", "Graphic Designer", "CEO"] },
+      { q: "What does a DBA do?", a: "Manages database performance, integrity, and security", opts: ["Designs websites", "Manages database performance, integrity, and security", "Fixes printers", "Writes emails"] },
+      { q: "What is Performance Tuning?", a: "Optimizing system settings for speed and efficiency", opts: ["Playing music", "Optimizing system settings for speed and efficiency", "Installing a new OS", "A type of virus scan"] },
+      { q: "What are User Permissions?", a: "Access rights determining what users can do", opts: ["User passwords", "Access rights determining what users can do", "A type of software", "A billing system"] },
+      // --- TRUE/FALSE ---
+      { q: "A terabyte is bigger than a gigabyte.", a: "True", opts: ["True", "False"] },
+      { q: "RAM stores data permanently.", a: "False", opts: ["True", "False"] },
+      { q: "Linux is an Operating System.", a: "True", opts: ["True", "False"] },
+      { q: "HTML is a programming language.", a: "False (Markup Language)", opts: ["True", "False (Markup Language)"] },
+      { q: "A mouse is an input device.", a: "True", opts: ["True", "False"] },
+      { q: "GPS stands for Global Positioning System.", a: "True", opts: ["True", "False"] },
+      { q: "SSD is faster than HDD.", a: "True", opts: ["True", "False"] },
+      { q: "Wi-Fi requires cables.", a: "False", opts: ["True", "False"] },
+      { q: "A server is a client.", a: "False", opts: ["True", "False"] },
+      { q: "USB is a type of software.", a: "False", opts: ["True", "False"] },
+      { q: "Binary consists of 0, 1, and 2.", a: "False", opts: ["True", "False"] },
+      { q: "Android is based on Linux.", a: "True", opts: ["True", "False"] },
+      { q: "Photoshop is system software.", a: "False (Application)", opts: ["True", "False (Application)"] },
+      { q: "CPU stands for Computer Processing Unit.", a: "False (Central)", opts: ["True", "False (Central)"] },
+      { q: "VoIP is used for voice calls over internet.", a: "True", opts: ["True", "False"] },
+      { q: "Biometrics uses body parts for security.", a: "True", opts: ["True", "False"] },
+      { q: "VPN hides your IP address.", a: "True", opts: ["True", "False"] },
+      { q: "404 Error means 'File Not Found'.", a: "True", opts: ["True", "False"] },
+      { q: "A pixel is a dot on the screen.", a: "True", opts: ["True", "False"] },
+      { q: "Kbps stands for Kilobytes per second.", a: "False (Kilobits)", opts: ["True", "False (Kilobits)"] },
+      { q: "Defragmenting helps speed up HDDs.", a: "True", opts: ["True", "False"] },
+      { q: "A platform is hardware + OS.", a: "True", opts: ["True", "False"] },
+      { q: "E-commerce is buying online.", a: "True", opts: ["True", "False"] },
+      { q: "Teleworking means working from home.", a: "True", opts: ["True", "False"] },
+      { q: "A mainframe is a personal computer.", a: "False", opts: ["True", "False"] },
+      { q: "A worm needs a host file to spread.", a: "False", opts: ["True", "False"] },
+      { q: "DHCP assigns IP addresses automatically.", a: "True", opts: ["True", "False"] },
+      { q: "CSS is used for database queries.", a: "False", opts: ["True", "False"] },
+      { q: "A firewall can be hardware or software.", a: "True", opts: ["True", "False"] },
+      { q: "SaaS requires local installation.", a: "False", opts: ["True", "False"] },
+      { q: "A rootkit is easy to detect.", a: "False", opts: ["True", "False"] },
+      { q: "Cloud computing delivers services over the Internet.", a: "True", opts: ["True", "False"] },
+      { q: "ROM is volatile memory.", a: "False", opts: ["True", "False"] },
+      { q: "Encryption makes data unreadable to unauthorized users.", a: "True", opts: ["True", "False"] },
+      { q: "Mac is known for superior color matching in prepress.", a: "True", opts: ["True", "False"] },
+      // --- SCENARIO-BASED ---
+      { q: "A user's monitor is black. What is the first check?", a: "Check cables and power", opts: ["Reinstall Windows", "Replace CPU", "Check cables and power", "Buy new monitor"] },
+      { q: "A computer is very slow when multitasking. Upgrade what?", a: "RAM", opts: ["Hard Drive", "RAM", "Mouse", "Sound Card"] },
+      { q: "Which file format is for images?", a: ".jpg", opts: [".exe", ".jpg", ".txt", ".mp3"] },
+      { q: "Which file format is for audio?", a: ".mp3", opts: [".png", ".doc", ".mp3", ".pdf"] },
+      { q: "What does 'Backup' mean?", a: "Copying data for safety", opts: ["Going backwards", "Copying data for safety", "Deleting old files", "Hacking"] },
+      { q: "Ctrl + C usually does what?", a: "Copy", opts: ["Cut", "Copy", "Paste", "Close"] },
+      { q: "Ctrl + V usually does what?", a: "Paste", opts: ["Verify", "Paste", "View", "Print"] },
+      { q: "A company needs secure London-New York connection. Use what?", a: "VPN", opts: ["LAN", "WLAN", "VPN", "P2P"] },
+      { q: "You need to print a high-quality photo. Use what printer?", a: "Inkjet / Photo Printer", opts: ["Dot Matrix", "Laser", "Inkjet / Photo Printer", "Plotter"] },
+      { q: "A robot arm can't lift objects. The failing part is likely the...", a: "Actuator", opts: ["Sensor", "Actuator", "Camera", "Battery"] },
+      { q: "System freezes during heavy tasks. What to increase?", a: "Virtual Memory", opts: ["Screen size", "Virtual Memory", "Sound volume", "Font size"] },
+      { q: "Which is a Search Engine?", a: "Bing", opts: ["Firefox", "Bing", "Windows", "Dell"] },
+      { q: "The 3-2-1 backup rule means...", a: "3 copies, 2 media types, 1 offsite", opts: ["Backup 3 times daily", "3 copies, 2 media types, 1 offsite", "Use 3 hard drives", "321 GB minimum"] },
+      { q: "An image looks pixelated because...", a: "Resolution is too low", opts: ["File is too big", "Resolution is too low", "Wrong format", "Bad internet"] },
+      // --- NEW: WEB ADVERTISING ---
+      { q: "What does CPC stand for?", a: "Cost Per Click", opts: ["Cost Per Customer", "Cost Per Click", "Clicks Per Campaign", "Central Processing Click"] },
+      { q: "What does CPM stand for?", a: "Cost Per 1,000 Impressions", opts: ["Cost Per Minute", "Cost Per 1,000 Impressions", "Clicks Per Month", "Cost Per Mail"] },
+      { q: "What is Click-Through Rate (CTR)?", a: "Ratio of clicks to total views of an ad", opts: ["Speed of page load", "Ratio of clicks to total views of an ad", "Cost of each click", "Number of web visitors"] },
+      { q: "What is 'Above the Fold' on a website?", a: "Content visible without scrolling", opts: ["The page header", "Content visible without scrolling", "Behind a paywall", "Above the navigation bar"] },
+      { q: "What is Frequency Capping?", a: "Limiting how often a visitor sees the same ad", opts: ["Limiting internet speed", "Limiting how often a visitor sees the same ad", "Blocking pop-ups", "Capping data usage"] },
+      { q: "What is Geo Targeting?", a: "Showing ads in relevant geographical areas", opts: ["Blocking foreign users", "Showing ads in relevant geographical areas", "GPS tracking", "A type of firewall"] },
+      // --- NEW: WEB DEV ---
+      { q: "What is PHP?", a: "A scripting language for dynamic web pages", opts: ["A type of server", "A scripting language for dynamic web pages", "An operating system", "A database language"] },
+      { q: "What is XML used for?", a: "Encoding and structuring data", opts: ["Styling web pages", "Encoding and structuring data", "Creating databases", "Running scripts"] },
+      { q: "What is an Applet?", a: "A small application embedded in a webpage", opts: ["A small apple", "A small application embedded in a webpage", "A mobile app", "A browser plugin"] },
+      { q: "What does CAD stand for?", a: "Computer-Aided Design", opts: ["Computer Automated Data", "Computer-Aided Design", "Central Access Drive", "Command And Deploy"] },
+      // --- NEW: AUTOMATION & ENGINEERING ---
+      { q: "What is an Embedded System?", a: "Hardware and software designed for a specific task", opts: ["A buried cable", "Hardware and software designed for a specific task", "A cloud service", "A type of RAM"] },
+      { q: "What does Fault Tolerant mean?", a: "System continues working even when an error occurs", opts: ["System never crashes", "System continues working even when an error occurs", "System finds errors", "System deletes faulty files"] },
+      { q: "What is Priority Inversion?", a: "Low-priority task delays a high-priority task", opts: ["Reversing task order", "Low-priority task delays a high-priority task", "CPU overheating", "A network error"] },
+      { q: "What is an Encoder?", a: "Device converting mechanical info into electronic signals", opts: ["A security tool", "Device converting mechanical info into electronic signals", "A type of cable", "A video player"] },
+      { q: "What is an Integrated Circuit?", a: "A small chip with several electronic devices on it", opts: ["A complete computer", "A small chip with several electronic devices on it", "A circuit breaker", "A power supply"] },
+      // --- NEW: VIRUS TYPES ---
+      { q: "What is a Resident Virus?", a: "A virus that stays dormant until triggered", opts: ["A common cold virus", "A virus that stays dormant until triggered", "A virus in RAM only", "A removable virus"] },
+      { q: "What is an Overwriting Virus?", a: "A virus that destroys original file data by overwriting it", opts: ["A virus that edits text", "A virus that destroys original file data by overwriting it", "A virus that copies files", "A backup virus"] },
+      { q: "What does an Anti-Antivirus Virus do?", a: "Disables anti-virus software", opts: ["Updates antivirus", "Disables anti-virus software", "Installs antivirus", "Is a good virus"] },
+      { q: "What is a False Negative in antivirus?", a: "Infected file incorrectly marked as clean", opts: ["Clean file marked as infected", "Infected file incorrectly marked as clean", "A virus signature", "A test result"] },
+      { q: "What does Quarantine mean in IT security?", a: "Isolating a suspicious file so it cannot infect anything", opts: ["Deleting all files", "Isolating a suspicious file so it cannot infect anything", "Restarting the computer", "Running a backup"] },
+      // --- NEW: IDENTITY THEFT ---
+      { q: "What is Pretexting?", a: "Tricking people into giving personal info over the phone", opts: ["A form of texting", "Tricking people into giving personal info over the phone", "Sending fake emails", "A hacking tool"] },
+      { q: "What is Card Scanning?", a: "Capturing personal info from credit/debit cards", opts: ["Scanning QR codes", "Capturing personal info from credit/debit cards", "Checking card balance", "A payment method"] },
+      { q: "What is an Egress Filter?", a: "Prevents harmful software from leaving a network", opts: ["Blocks incoming traffic", "Prevents harmful software from leaving a network", "Filters email", "A firewall type"] },
+      { q: "What is an Ingress Filter?", a: "Prevents harmful software from entering a network", opts: ["Blocks outgoing traffic", "Prevents harmful software from entering a network", "A spam filter", "An antivirus"] },
+      { q: "What is PCI Compliance?", a: "Security standards for accepting payment cards", opts: ["A type of cable standard", "Security standards for accepting payment cards", "PC inspection", "Personal computer identity"] },
+      // --- NEW: HEALTH IT ---
+      { q: "What does CPOE stand for?", a: "Computerized Provider Order Entry", opts: ["Central Processing Order Engine", "Computerized Provider Order Entry", "Computer Program Online Edit", "Clinical Patient Output Entry"] },
+      { q: "What is PACS in healthcare?", a: "System that stores medical images digitally", opts: ["Patient Access System", "System that stores medical images digitally", "Pharmacy Automated System", "Provider Account Service"] },
+      { q: "What does ADM stand for in hospitals?", a: "Automated Dispensing Machine", opts: ["Advanced Data Manager", "Automated Dispensing Machine", "Administrative Document Maker", "Active Directory Module"] },
+      { q: "What is a CDSS?", a: "Clinical Decision Support System that helps doctors diagnose", opts: ["Computer Data Storage System", "Clinical Decision Support System that helps doctors diagnose", "Central Database Security Service", "Cloud Data Sync Service"] },
+      // --- NEW: CLOUD ---
+      { q: "What is a CDN?", a: "Content Delivery Network — copies data closer to users", opts: ["Central Data Node", "Content Delivery Network — copies data closer to users", "Cloud Database Network", "Computer Domain Name"] },
+      { q: "What is cloud Elasticity?", a: "Ability to gain or lose resources as needed", opts: ["Stretching cables", "Ability to gain or lose resources as needed", "A type of storage", "Flexible pricing"] },
+      { q: "What is Utility Computing?", a: "Selling computer use as a metered service", opts: ["Free computing", "Selling computer use as a metered service", "Using utilities on a computer", "A programming framework"] },
+      { q: "What is the difference between Private and Public Cloud?", a: "Private is restricted access, Public is open to all", opts: ["No difference", "Private is restricted access, Public is open to all", "Private is free", "Public is more secure"] },
+      // --- NEW: TRUE/FALSE ---
+      { q: "An embedded system is designed for general computing.", a: "False (specific task)", opts: ["True", "False (specific task)"] },
+      { q: "Pretexting is a form of social engineering.", a: "True", opts: ["True", "False"] },
+      { q: "A resident virus activates immediately.", a: "False (stays dormant until triggered)", opts: ["True", "False (stays dormant until triggered)"] },
+      { q: "PCI Compliance is optional for businesses.", a: "False (required for card payments)", opts: ["True", "False (required for card payments)"] },
+      { q: "PHP is used for dynamic web pages.", a: "True", opts: ["True", "False"] },
+      { q: "XML is used for styling web pages.", a: "False (structuring data)", opts: ["True", "False (structuring data)"] },
+      { q: "A CDN makes content load faster for users.", a: "True", opts: ["True", "False"] },
+    ];
+
+    // =========================================================================
+    // STUDY GUIDE - Full reading content from source materials
+    // =========================================================================
+    const STUDY_GUIDE = [
+      {
+        id: "phase1",
+        title: "Phase I: Foundational Literacy & System Architecture",
+        subtitle: "Book 1 — Hardware, Software, Networking Basics",
+        sections: [
+          { heading: "1.1 Organizational Structure & Core Definitions", content: `<p><span class="term">Information Technology (IT)</span> is not a singular job — it is a collection of specialized disciplines. In a professional domain, IT involves the use of computers to store, retrieve, transmit, and manipulate data.</p><ul><li><span class="term">Technical Support</span> — Assisting end-users with hardware/software issues. Linked to Quality Assurance. A helpdesk technician provides technical support when a monitor fails.</li><li><span class="term">Data Processing</span> — Entering, organizing, and manipulating data. Writing code and organizing data. An actuary entering figures performs data processing.</li><li><span class="term">Information Security</span> — Encoding online data transfers and updating security software. Banks use it to protect transactions.</li><li><span class="term">Encoding / Encryption</span> — Converting data into a secure format to prevent unauthorized access. Sensitive emails are encoded before sending.</li><li><span class="term">Hardware vs. Software</span> — Hardware = physical parts (monitors, chips, cables). Software = programs and instructions. You touch hardware; you install software.</li></ul>` },
+          { heading: "1.2 Computing Hierarchy & System Types", content: `<p>To function in IT, you must distinguish between various classes of computing devices:</p><ul><li><span class="term">Supercomputer</span> — Apex of computing power. Used for massive calculations (weather forecasting). Businesses rarely need these.</li><li><span class="term">Mainframe</span> — Robust, high-performance. Processes large volumes of data, supports many users. Banks use mainframes for millions of daily transactions.</li><li><span class="term">Server</span> — Central computer providing services (file access, printing) to networked computers.</li><li><span class="term">Workstation vs Desktop</span> — Desktop = standard PC for word processing. Workstation = very fast computer for demanding programs like CAD. Key exam distinction!</li><li><span class="term">Portable Devices</span> — Laptops, Handheld PCs, and PDAs (now replaced by Smartphones). PDA is a legacy concept but may appear on tests.</li></ul>` },
+          { heading: "1.3 Internal Architecture & Assembly", content: `<p>Understanding the internal anatomy of a PC is crucial for troubleshooting:</p><ul><li><span class="term">Motherboard</span> — Primary circuit board, the nervous system connecting all components.</li><li><span class="term">CPU / Processor</span> — The "brain" carrying out instructions. Connects to the motherboard's primary socket.</li><li><span class="term">Heat Sink & Fan</span> — Thermal management. Heat sink draws heat away (passive), fan blows air (active cooling).</li><li><span class="term">RAM</span> — Short-term, quick memory. Data lost when power off. Slow with many programs? Get more RAM.</li><li><span class="term">Hard Drive</span> — Long-term storage. Data stays when power is off.</li><li><span class="term">Expansion Card</span> — Extra circuit board for added functionality (better graphics, Wi-Fi).</li><li><span class="term">Power Supply</span> — Converts AC mains electricity to usable DC power for components.</li></ul>` },
+          { heading: "1.4 Input/Output Devices (Peripherals)", content: `<p>Peripherals are categorized by data flow direction:</p><ul><li><span class="term">Input Devices</span> — Scanner (digitizes documents), Mouse, Keyboard, Microphone, Touch Screen (direct finger interaction, used in retail).</li><li><span class="term">Output Devices</span> — Monitor (LCD display), Printer, Speakers.</li><li><span class="term">USB</span> (Universal Serial Bus) — The standard connection interface for most peripherals.</li></ul>` },
+          { heading: "1.5 Network Infrastructure & Protocols", content: `<p>Networking is the backbone of modern IT:</p><ul><li><span class="term">LAN</span> — Network in a small area (office). Uses cables.</li><li><span class="term">WLAN</span> — Wireless LAN using radio signals (Wi-Fi).</li><li><span class="term">Router</span> — Traffic director linking computers to network and Internet. The "gateway to the Internet."</li><li><span class="term">IP Address</span> — Unique numerical label for each device (e.g., 192.168.1.1).</li><li><span class="term">DHCP</span> — Automatically assigns IP addresses. "Renewing DHCP fixes most IP problems."</li><li><span class="term">CAT-5 Cable</span> — Standard cable for LAN connections.</li><li><span class="term">Power Cycle</span> — Turn off and on again. Classic IT troubleshooting step.</li></ul>` },
+          { heading: "1.6 User Interface & GUI", content: `<p>The <span class="term">GUI</span> (Graphical User Interface) lets users interact with visual metaphors:</p><ul><li><span class="term">Desktop</span> — Main background screen area with icons.</li><li><span class="term">Icon</span> — Small picture representing a file/program.</li><li><span class="term">Shortcut</span> — Link to a file/program located elsewhere.</li><li><span class="term">Pointer</span> — On-screen arrow controlled by mouse.</li><li><span class="term">Drag</span> — Move files by clicking and holding.</li><li><span class="term">Minimize</span> — Hide window to taskbar. <span class="term">Maximize</span> — Fill screen.</li></ul>` },
+          { heading: "1.7 Word Processing & Email", content: `<ul><li><span class="term">Format</span> — File type (.txt, .doc). Compatibility issues when wrong format.</li><li><span class="term">Formatting</span> — Visual style (font, size, layout).</li><li><span class="term">Template</span> — Pre-designed structure. <span class="term">Macro</span> — Saved commands for automation.</li><li><span class="term">Email Client</span> — Software like Outlook, vs. Webmail (browser-based).</li><li><span class="term">POP3</span> — Incoming mail protocol. <span class="term">SMTP</span> — Outgoing mail protocol.</li><li><span class="term">Domain Name</span> — Part after @ in email (e.g., @company.com).</li></ul>` },
+          { heading: "1.8 Web Technologies", content: `<ul><li><span class="term">URL</span> — Specific address of a web resource.</li><li><span class="term">Hyperlink</span> — Clickable link to another page.</li><li><span class="term">HTML</span> — Coding language for web pages.</li><li><span class="term">Meta Tag</span> — Hidden text helping search engines categorize pages. Improves SEO visibility.</li><li><span class="term">CSS</span> — Controls web page look and feel (colors, layouts).</li><li><span class="term">Web Design</span> = Appearance & Usability. <span class="term">Web Development</span> = Functionality & Coding.</li></ul>` },
+          { heading: "1.9 Graphics, Databases & Specialized Apps", content: `<ul><li><span class="term">Resolution</span> — Image clarity by pixel count. <span class="term">Crop</span> — Remove outer parts. <span class="term">JPEG</span> — Compressed image format.</li><li><span class="term">Spreadsheet</span> — Calculations (Formula, Cell, Worksheet). <span class="term">Database</span> — Organized data (Field, Record, Query).</li><li><span class="term">Desktop Publishing</span> — Layout, Offset Lithography for high-volume printing.</li><li><span class="term">Videoconferencing</span> — Codec (compress/decompress), Echo-cancellation, Multipoint calls.</li><li><span class="term">E-Commerce</span> — Shopping Cart, SSL encryption, Affiliate marketing.</li></ul>` }
+        ]
+      },
+      {
+        id: "phase2",
+        title: "Phase II: Technical Specifications & Performance",
+        subtitle: "Book 2 — Metrics, Programming, Internet, and Multimedia",
+        sections: [
+          { heading: "2.1 Performance Metrics", content: `<p>Understanding metrics of speed and capacity:</p><ul><li><span class="term">Bus Speed</span> — MHz, how fast CPU talks to RAM.</li><li><span class="term">DIMM vs SIMM</span> — DIMM (64-bit, modern) vs SIMM (32-bit, older).</li><li><span class="term">Virtual Memory / Paging File</span> — When RAM is full, the hard drive acts as temporary RAM. Slower but prevents crashes. "Increase virtual memory if system freezes."</li><li><span class="term">Cache Memory</span> — Small, fast memory near CPU. L1 (fastest), L2, L3.</li><li><span class="term">Bandwidth</span> — Maximum data transfer rate. <span class="term">Latency</span> — Delay between request and transfer.</li></ul>` },
+          { heading: "2.2 Programming Fundamentals", content: `<ul><li><span class="term">Machine Code</span> — Binary (1s and 0s) the CPU directly executes.</li><li><span class="term">Assembly</span> — Low-level language close to machine code.</li><li><span class="term">Compiler</span> — Translates source code into machine code all at once.</li><li><span class="term">Interpreter</span> — Translates and executes line by line.</li><li><span class="term">Java</span> — Popular, versatile high-level language ("Write once, run anywhere").</li><li><span class="term">C++</span> — Extension of C with object-oriented features. Used for games and OS.</li><li><span class="term">Algorithm</span> — Step-by-step instructions to solve a problem.</li></ul>` },
+          { heading: "2.3 Internet Infrastructure", content: `<ul><li><span class="term">Broadband</span> — High-speed internet (DSL, Cable).</li><li><span class="term">T-1 / T-3 Lines</span> — Dedicated fiber-optic for businesses. T-3 is much faster.</li><li><span class="term">Hotspot</span> — Physical location with Wi-Fi access.</li><li><span class="term">DNS</span> — Translates domain names to IP addresses (the Internet's phone book).</li><li><span class="term">VPN</span> — Encrypts traffic for secure remote access across public internet.</li></ul>` },
+          { heading: "2.4 Data Storage Solutions", content: `<ul><li><span class="term">RAID</span> — Combining multiple drives for redundancy. If one fails, data is safe.</li><li><span class="term">Magnetic Tape</span> — Old but reliable for large-scale backups.</li><li><span class="term">Flash Memory</span> — Solid-state, no moving parts. USB drives and SSDs.</li><li><span class="term">Cloud Storage</span> — Remote servers via Internet. Google Drive, Dropbox.</li><li><span class="term">3-2-1 Backup Rule</span> — 3 copies, 2 different media, 1 offsite.</li></ul>` },
+          { heading: "2.5 Multimedia & Imaging", content: `<ul><li><span class="term">Megapixels</span> — Image resolution measure. More = clearer.</li><li><span class="term">Optical Zoom</span> — Uses lens (better quality). <span class="term">Digital Zoom</span> — Crops image (worse quality).</li><li><span class="term">Bitrate</span> — Data transfer rate. Higher = better audio quality but larger file.</li><li><span class="term">MP3</span> — Compressed audio format. <span class="term">DRM</span> — Controls access to copyrighted content.</li></ul>` },
+          { heading: "2.6 Mobile & GPS Technology", content: `<ul><li><span class="term">3G/4G/5G</span> — Generations of mobile network standards, each faster.</li><li><span class="term">Bluetooth</span> — Short-range wireless for peripherals (headsets, keyboards).</li><li><span class="term">GPS</span> — Uses <span class="term">Trilateration</span> (satellites) for Latitude/Longitude.</li><li><span class="term">Acquisition Time</span> — Time to lock onto satellite signal.</li><li><span class="term">Waypoints</span> — Stored GPS locations for navigation.</li><li><span class="term">NFC</span> — Near Field Communication for contactless payments.</li></ul>` }
+        ]
+      },
+      {
+        id: "phase3",
+        title: "Phase III: Enterprise, Security & Advanced Systems",
+        subtitle: "Book 3 — OS Ecosystems, Cybersecurity, Cloud, and IT Careers",
+        sections: [
+          { heading: "3.1 Operating System Ecosystems", content: `<p>Key strategic differences between platforms:</p><ul><li><span class="term">Mac (Apple)</span> — Renowned for Prepress capabilities (superior Color Matching for print). Uses macOS. Hardware and software are integrated.</li><li><span class="term">PC (Windows)</span> — Dominant in business and gaming. Known for Video Subsystems and customizability.</li><li><span class="term">Linux</span> — Open Source (code is free/modifiable). Uses Distributions ("distros" like Ubuntu). Often relies on Terminal (command line). <span class="term">Samba</span> allows Linux to share files with Windows networks.</li></ul>` },
+          { heading: "3.2 Security Landscape: Malware Taxonomy", content: `<p>Critical section for IT exams — know each malware type:</p><ul><li><span class="term">Virus</span> — Attaches to a host file, replicates when file is executed. Needs user action.</li><li><span class="term">Worm</span> — Replicates across network WITHOUT needing a host file or user action.</li><li><span class="term">Trojan Horse</span> — Disguises as legitimate software. Does not replicate but opens backdoors.</li><li><span class="term">Spyware/Keylogger</span> — Secretly records activity (keystrokes) to steal passwords.</li><li><span class="term">Rootkit</span> — Buries deep in OS, hides malware, grants admin access. Very hard to detect.</li><li><span class="term">Ransomware</span> — Encrypts files and demands payment. WannaCry, Petya.</li></ul>` },
+          { heading: "3.3 Attack Vectors", content: `<ul><li><span class="term">Phishing</span> — Deceptive emails pretending to be trustworthy (fake bank emails).</li><li><span class="term">Pharming</span> — Redirecting traffic from legitimate website to fake one.</li><li><span class="term">Social Engineering</span> — Manipulating people to give up confidential info.</li><li><span class="term">DDoS</span> — Overwhelming servers with traffic to crash them.</li><li><span class="term">Man-in-the-Middle</span> — Intercepting communication between two parties.</li><li><span class="term">Brute Force</span> — Trying every password combination.</li><li><span class="term">SQL Injection</span> — Inserting malicious SQL through web inputs.</li></ul>` },
+          { heading: "3.4 Defense Mechanisms", content: `<ul><li><span class="term">Firewall</span> — Inspects traffic, blocks unauthorized access. Hardware or software.</li><li><span class="term">Antivirus</span> — Scans for known malware "signatures."</li><li><span class="term">Encryption</span> — Encoding info so only authorized parties can read. HTTPS, SSL, AES.</li><li><span class="term">Audit Log</span> — Digital trail of who accessed what. For forensic analysis.</li><li><span class="term">2FA</span> — Two-Factor Authentication: password + another code.</li><li><span class="term">Biometrics</span> — Fingerprint, face scan, iris recognition.</li><li><span class="term">VPN</span> — Encrypted tunnel for all traffic. Hides IP address.</li><li><span class="term">Patches/Updates</span> — Always install security patches promptly!</li></ul>` },
+          { heading: "3.5 Cloud Computing & Emerging Tech", content: `<ul><li><span class="term">Cloud Computing</span> — Delivering services over the Internet.</li><li><span class="term">SaaS</span> — Software as a Service. Apps online without installing (Gmail, Google Docs).</li><li><span class="term">IaaS</span> — Infrastructure as a Service. Renting virtual servers.</li><li><span class="term">PaaS</span> — Platform as a Service. Cloud platform for developing apps.</li><li><span class="term">Scalability</span> — Easily increase resources as demand grows.</li><li><span class="term">Virtualization</span> — Virtual versions of hardware/OS.</li><li><span class="term">IoT</span> — Internet of Things. Connected devices with sensors.</li><li><span class="term">Big Data</span> — Extremely large datasets needing special tools.</li></ul>` },
+          { heading: "3.6 Health IT & System Administration", content: `<ul><li><span class="term">EHR</span> — Electronic Health Record. Digital patient charts.</li><li><span class="term">Interoperability</span> — Getting different hospital systems to communicate.</li><li><span class="term">SysAdmin</span> — Creates backups, manages permissions, performance tuning.</li><li><span class="term">User Permissions</span> — Access rights (Admin, Read-Only, Write).</li><li><span class="term">Performance Tuning</span> — Optimizing settings for speed.</li></ul>` },
+          { heading: "Final Study Strategy", content: `<p><strong>Focus on associations between terms, not rote memorization:</strong></p><ul><li>Don't just memorize "RAM" → memorize <span class="highlight">RAM = Temporary Memory = Speed</span></li><li>Connect <span class="highlight">Linux → Open Source → Terminal</span></li><li>Connect <span class="highlight">Router → Gateway to Internet</span></li><li>Connect <span class="highlight">Virus → needs host file</span> vs <span class="highlight">Worm → spreads alone</span></li></ul><p><strong>7-Day Strategy:</strong></p><ul><li><strong>Days 1-2:</strong> Master Book 1. Label every PC part. Explain Hardware vs Software.</li><li><strong>Days 3-4:</strong> Master Book 2. Know bits vs bytes, MP3 vs JPEG, specs.</li><li><strong>Days 5-6:</strong> Master Book 3. Security (Viruses vs Worms), Cloud (SaaS), OS differences.</li><li><strong>Day 7:</strong> Take exam tests. Review any sections you fail.</li></ul>` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // MAIN COMPONENT
+    // =========================================================================
+    function ITRevisionUltimate() {
+      const [activeTab, setActiveTab] = useState('study');
+      const [activePhase, setActivePhase] = useState('phase1');
+      const [activeTopic, setActiveTopic] = useState(0);
+      const [flippedCards, setFlippedCards] = useState({});
+      const [examMode, setExamMode] = useState(null);
+      const [currentQuestions, setCurrentQuestions] = useState([]);
+      const [qIndex, setQIndex] = useState(0);
+      const [score, setScore] = useState(0);
+      const [lives, setLives] = useState(3);
+      const [examFinished, setExamFinished] = useState(false);
+      const [selectedAnswer, setSelectedAnswer] = useState(null);
+      const [answerStatus, setAnswerStatus] = useState(null);
+      const [readingPhase, setReadingPhase] = useState(0);
+      const [studySeconds, setStudySeconds] = useState(0);
+      const [timerRunning, setTimerRunning] = useState(false);
+
+      // NEW FEATURE STATES
+      const [searchQuery, setSearchQuery] = useState('');
+      const [searchResults, setSearchResults] = useState([]);
+      const [showSearch, setShowSearch] = useState(false);
+      const [shuffledCards, setShuffledCards] = useState(null);
+      const [bookmarks, setBookmarks] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('it_bookmarks') || '[]'); } catch { return []; }
+      });
+      const [showBookmarks, setShowBookmarks] = useState(false);
+      const [speedRoundActive, setSpeedRoundActive] = useState(false);
+      const [speedTimer, setSpeedTimer] = useState(60);
+      const [speedScore, setSpeedScore] = useState(0);
+      const [speedCards, setSpeedCards] = useState([]);
+      const [speedIdx, setSpeedIdx] = useState(0);
+      const [speedFinished, setSpeedFinished] = useState(false);
+      const [achievements, setAchievements] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('it_achievements') || '[]'); } catch { return []; }
+      });
+      const [showAchievements, setShowAchievements] = useState(false);
+      const [studyStreak, setStudyStreak] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('it_streak') || '{"count":0,"lastDate":""}'); } catch { return { count: 0, lastDate: '' }; }
+      });
+      const [reviewedCards, setReviewedCards] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('it_reviewed') || '[]'); } catch { return []; }
+      });
+      const [examHistory, setExamHistory] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('it_exam_history') || '[]'); } catch { return []; }
+      });
+      const [newAchievement, setNewAchievement] = useState(null);
+
+      // ACHIEVEMENT DEFINITIONS
+      const ACHIEVEMENT_DEFS = [
+        { id: 'first_flip', name: 'First Flip', icon: '🃏', desc: 'Flip your first flashcard' },
+        { id: 'ten_cards', name: 'Card Scholar', icon: '📚', desc: 'Review 10 flashcards' },
+        { id: 'fifty_cards', name: 'Card Master', icon: '🎓', desc: 'Review 50 flashcards' },
+        { id: 'hundred_cards', name: 'Card Legend', icon: '👑', desc: 'Review 100 flashcards' },
+        { id: 'first_exam', name: 'Test Taker', icon: '📝', desc: 'Complete your first exam' },
+        { id: 'perfect_exam', name: 'Perfect Score', icon: '💯', desc: 'Get 100% on any exam' },
+        { id: 'speed_demon', name: 'Speed Demon', icon: '⚡', desc: 'Score 10+ in Speed Round' },
+        { id: 'survivor', name: 'Survivor', icon: '💀', desc: 'Survive 20+ rounds in Survival' },
+        { id: 'bookworm', name: 'Bookworm', icon: '📖', desc: 'Bookmark 10 cards' },
+        { id: 'streak_3', name: 'On Fire', icon: '🔥', desc: 'Study 3 days in a row' },
+        { id: 'streak_7', name: 'Unstoppable', icon: '🔥', desc: 'Study 7 days in a row' },
+        { id: 'marathon_done', name: 'Marathon Runner', icon: '🏃', desc: 'Complete a Marathon exam' },
+        { id: 'all_phases', name: 'Explorer', icon: '🗺️', desc: 'Visit all 3 phases' },
+      ];
+
+      const unlockAchievement = (id) => {
+        if (achievements.includes(id)) return;
+        const updated = [...achievements, id];
+        setAchievements(updated);
+        localStorage.setItem('it_achievements', JSON.stringify(updated));
+        const def = ACHIEVEMENT_DEFS.find(a => a.id === id);
+        if (def) { setNewAchievement(def); setTimeout(() => setNewAchievement(null), 3000); }
+      };
+
+      // Study timer
+      useEffect(() => {
+        let interval;
+        if (timerRunning) { interval = setInterval(() => setStudySeconds(s => s + 1), 1000); }
+        return () => clearInterval(interval);
+      }, [timerRunning]);
+
+      // Study streak check on mount
+      useEffect(() => {
+        const today = new Date().toDateString();
+        if (studyStreak.lastDate !== today) {
+          const yesterday = new Date(Date.now() - 86400000).toDateString();
+          const newCount = studyStreak.lastDate === yesterday ? studyStreak.count + 1 : 1;
+          const updated = { count: newCount, lastDate: today };
+          setStudyStreak(updated);
+          localStorage.setItem('it_streak', JSON.stringify(updated));
+          if (newCount >= 3) unlockAchievement('streak_3');
+          if (newCount >= 7) unlockAchievement('streak_7');
+        }
+      }, []);
+
+      // Speed round timer
+      useEffect(() => {
+        let interval;
+        if (speedRoundActive && speedTimer > 0) {
+          interval = setInterval(() => setSpeedTimer(t => t - 1), 1000);
+        } else if (speedRoundActive && speedTimer <= 0) {
+          setSpeedRoundActive(false);
+          setSpeedFinished(true);
+          if (speedScore >= 10) unlockAchievement('speed_demon');
+        }
+        return () => clearInterval(interval);
+      }, [speedRoundActive, speedTimer]);
+
+      // Keyboard shortcuts
+      useEffect(() => {
+        const handleKey = (e) => {
+          if (showSearch || e.target.tagName === 'INPUT') return;
+          if (activeTab === 'study' && !showBookmarks && !speedRoundActive) {
+            const topic = FLASHCARD_DATA[activePhase].topics[activeTopic];
+            if (e.key === 'ArrowRight' && activeTopic < FLASHCARD_DATA[activePhase].topics.length - 1) { setActiveTopic(prev => prev + 1); e.preventDefault(); }
+            if (e.key === 'ArrowLeft' && activeTopic > 0) { setActiveTopic(prev => prev - 1); e.preventDefault(); }
+          }
+          if (activeTab === 'exam_running' && !examFinished) {
+            if (e.key === 'Enter' && answerStatus) { nextQuestion(); e.preventDefault(); }
+            if (!answerStatus && currentQuestions[qIndex]) {
+              const opts = currentQuestions[qIndex].opts;
+              if (e.key === '1' && opts[0]) handleAnswer(opts[0]);
+              if (e.key === '2' && opts[1]) handleAnswer(opts[1]);
+              if (e.key === '3' && opts[2]) handleAnswer(opts[2]);
+              if (e.key === '4' && opts[3]) handleAnswer(opts[3]);
+            }
+          }
+          if (speedRoundActive && !speedFinished) {
+            if (e.key === ' ' || e.key === 'Enter') { handleSpeedFlip(); e.preventDefault(); }
+          }
+          if (e.key === '/' && !showSearch) { e.preventDefault(); setShowSearch(true); }
+          if (e.key === 'Escape') { setShowSearch(false); setShowBookmarks(false); setShowAchievements(false); }
+        };
+        window.addEventListener('keydown', handleKey);
+        return () => window.removeEventListener('keydown', handleKey);
+      }, [activeTab, activeTopic, activePhase, answerStatus, examFinished, showSearch, speedRoundActive, speedFinished, showBookmarks, currentQuestions, qIndex]);
+
+      const formatTime = (s) => {
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return `${h}h ${m}m ${sec}s`;
+      };
+
+      const handleFlip = (id) => {
+        setFlippedCards(prev => ({ ...prev, [id]: !prev[id] }));
+        // Track reviewed cards
+        if (!reviewedCards.includes(id)) {
+          const updated = [...reviewedCards, id];
+          setReviewedCards(updated);
+          localStorage.setItem('it_reviewed', JSON.stringify(updated));
+          if (updated.length === 1) unlockAchievement('first_flip');
+          if (updated.length >= 10) unlockAchievement('ten_cards');
+          if (updated.length >= 50) unlockAchievement('fifty_cards');
+          if (updated.length >= 100) unlockAchievement('hundred_cards');
+        }
+      };
+
+      // SEARCH
+      const handleSearch = (query) => {
+        setSearchQuery(query);
+        if (query.trim().length < 2) { setSearchResults([]); return; }
+        const q = query.toLowerCase();
+        const results = [];
+        Object.entries(FLASHCARD_DATA).forEach(([phaseKey, phase]) => {
+          phase.topics.forEach((topic, tIdx) => {
+            topic.cards.forEach((card, cIdx) => {
+              if (card.term.toLowerCase().includes(q) || card.def.toLowerCase().includes(q)) {
+                results.push({ ...card, phase: phaseKey, topicIdx: tIdx, cardIdx: cIdx, topicName: topic.category });
+              }
+            });
+          });
+        });
+        setSearchResults(results.slice(0, 20));
+      };
+
+      const jumpToCard = (result) => {
+        setActivePhase(result.phase);
+        setActiveTopic(result.topicIdx);
+        setShowSearch(false);
+        setSearchQuery('');
+        setActiveTab('study');
+        setTimeout(() => handleFlip(`${result.phase}-${result.topicIdx}-${result.cardIdx}`), 300);
+      };
+
+      // SHUFFLE
+      const toggleShuffle = () => {
+        if (shuffledCards) { setShuffledCards(null); }
+        else {
+          const topic = FLASHCARD_DATA[activePhase].topics[activeTopic];
+          const shuffled = [...topic.cards].sort(() => Math.random() - 0.5);
+          setShuffledCards(shuffled);
+        }
+      };
+
+      // BOOKMARKS
+      const toggleBookmark = (cardId, card) => {
+        let updated;
+        if (bookmarks.find(b => b.id === cardId)) {
+          updated = bookmarks.filter(b => b.id !== cardId);
+        } else {
+          updated = [...bookmarks, { id: cardId, term: card.term, def: card.def, context: card.context }];
+          if (updated.length >= 10) unlockAchievement('bookworm');
+        }
+        setBookmarks(updated);
+        localStorage.setItem('it_bookmarks', JSON.stringify(updated));
+      };
+
+      // SPEED ROUND
+      const startSpeedRound = () => {
+        const allCards = [];
+        Object.entries(FLASHCARD_DATA).forEach(([phaseKey, phase]) => {
+          phase.topics.forEach((topic) => {
+            topic.cards.forEach((card) => allCards.push(card));
+          });
+        });
+        const shuffled = allCards.sort(() => Math.random() - 0.5);
+        setSpeedCards(shuffled);
+        setSpeedIdx(0);
+        setSpeedScore(0);
+        setSpeedTimer(60);
+        setSpeedRoundActive(true);
+        setSpeedFinished(false);
+        setActiveTab('speed');
+      };
+
+      const handleSpeedFlip = () => {
+        if (speedFinished) return;
+        setSpeedScore(s => s + 1);
+        setSpeedIdx(i => i + 1);
+        if (speedIdx + 1 >= speedCards.length) { setSpeedRoundActive(false); setSpeedFinished(true); }
+      };
+
+      // Track visited phases for achievement
+      const [visitedPhases, setVisitedPhases] = useState(['phase1']);
+      const switchPhase = (ph) => {
+        setActivePhase(ph);
+        setActiveTopic(0);
+        setShuffledCards(null);
+        if (!visitedPhases.includes(ph)) {
+          const updated = [...visitedPhases, ph];
+          setVisitedPhases(updated);
+          if (updated.length >= 3) unlockAchievement('all_phases');
+        }
+      };
+
+      const startExam = (mode) => {
+        setExamMode(mode); setScore(0); setQIndex(0); setLives(3);
+        setExamFinished(false); setSelectedAnswer(null); setAnswerStatus(null);
+        let shuffled = [...EXAM_QUESTIONS].sort(() => 0.5 - Math.random());
+        if (mode === 'standard') setCurrentQuestions(shuffled.slice(0, 25));
+        else setCurrentQuestions(shuffled);
+        setActiveTab('exam_running');
+      };
+
+      const handleAnswer = (option) => {
+        if (answerStatus) return;
+        const correct = currentQuestions[qIndex].a === option;
+        setSelectedAnswer(option); setAnswerStatus(correct ? 'correct' : 'incorrect');
+        if (correct) setScore(s => s + 1);
+        else if (examMode === 'survival') setLives(l => l - 1);
+      };
+
+      const nextQuestion = () => {
+        if (examMode === 'survival' && lives <= 0 && answerStatus === 'incorrect') { finishExam(); return; }
+        if (qIndex < currentQuestions.length - 1) { setQIndex(qIndex + 1); setSelectedAnswer(null); setAnswerStatus(null); }
+        else finishExam();
+      };
+
+      const finishExam = () => {
+        setExamFinished(true);
+        const accuracy = Math.round((score / (qIndex + 1)) * 100);
+        const histEntry = { mode: examMode, score, total: qIndex + 1, accuracy, date: new Date().toLocaleDateString() };
+        const updated = [...examHistory, histEntry].slice(-20);
+        setExamHistory(updated);
+        localStorage.setItem('it_exam_history', JSON.stringify(updated));
+        unlockAchievement('first_exam');
+        if (accuracy === 100) unlockAchievement('perfect_exam');
+        if (examMode === 'survival' && qIndex >= 20) unlockAchievement('survivor');
+        if (examMode === 'marathon') unlockAchievement('marathon_done');
+      };
+
+      const totalCards = Object.values(FLASHCARD_DATA).reduce((sum, phase) => sum + phase.topics.reduce((s, t) => s + t.cards.length, 0), 0);
+      const progressPercent = totalCards > 0 ? Math.round((reviewedCards.length / totalCards) * 100) : 0;
+
+      const renderFlashcards = () => {
+        const topic = FLASHCARD_DATA[activePhase].topics[activeTopic];
+        const cards = shuffledCards || topic.cards;
+        return (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+            {cards.map((card, idx) => {
+              const id = `${activePhase}-${activeTopic}-${idx}`;
+              const isFlipped = flippedCards[id];
+              const isBookmarked = bookmarks.find(b => b.id === id);
+              const isReviewed = reviewedCards.includes(id);
+              return (
+                <div key={id} className="h-44 md:h-48 relative cursor-pointer group perspective-1000 animate-fade-in-up" style={{ animationDelay: `${idx * 0.04}s` }}>
+                  <div onClick={() => handleFlip(id)} className={`absolute inset-0 glass-card rounded-xl p-4 md:p-6 flex flex-col items-center justify-center text-center transition-all duration-500 backface-hidden ${isFlipped ? 'rotate-y-180 opacity-0' : 'rotate-y-0 opacity-100'}`}>
+                    <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center mb-2"><span className="text-blue-400 text-sm font-bold">{idx + 1}</span></div>
+                    <h3 className="font-extrabold text-base md:text-lg text-blue-100">{card.term}</h3>
+                    <p className="text-xs text-blue-400/60 mt-2">✨ Tap to reveal</p>
+                    {isReviewed && <div className="absolute top-2 left-2 w-2 h-2 rounded-full bg-emerald-400" title="Reviewed"></div>}
+                  </div>
+                  <div onClick={() => handleFlip(id)} className={`absolute inset-0 rounded-xl p-3 md:p-4 flex flex-col items-center justify-center text-center transition-all duration-500 backface-hidden ${isFlipped ? 'rotate-y-0 opacity-100' : '-rotate-y-180 opacity-0'}`} style={{ background: 'linear-gradient(135deg, rgba(30,50,120,0.7), rgba(50,30,100,0.7))', border: '1px solid rgba(139,92,246,0.3)' }}>
+                    <h3 className="font-extrabold text-xs md:text-sm text-purple-200 mb-1">{card.term}</h3>
+                    <p className="text-xs md:text-sm text-slate-100 leading-tight mb-2">{card.def}</p>
+                    <p className="text-xs text-purple-300/80 italic border-t border-purple-500/20 pt-1 w-full">💡 {card.context}</p>
+                  </div>
+                  <button onClick={(e) => { e.stopPropagation(); toggleBookmark(id, card); }} className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full flex items-center justify-center text-sm transition-all hover:scale-110" style={{ background: isBookmarked ? 'rgba(250,204,21,0.3)' : 'rgba(100,140,255,0.1)' }} title={isBookmarked ? 'Remove bookmark' : 'Bookmark'}>{isBookmarked ? '⭐' : '☆'}</button>
+                </div>
+              );
+            })}
+          </div>
+        );
+      };
+
+      const examProgress = currentQuestions.length > 0 ? ((qIndex + 1) / currentQuestions.length) * 100 : 0;
+
+      return (
+        <div className="min-h-screen relative">
+          {/* ANIMATED BACKGROUND */}
+          <div className="bg-universe">
+            <div className="orb orb-1"></div>
+            <div className="orb orb-2"></div>
+            <div className="orb orb-3"></div>
+          </div>
+
+          {/* ACHIEVEMENT NOTIFICATION TOAST */}
+          {newAchievement && (
+            <div className="fixed top-4 right-4 z-50 animate-fade-in-up" style={{ animation: 'fadeInUp 0.4s ease-out' }}>
+              <div className="glass-card rounded-xl p-4 flex items-center gap-3 shadow-2xl" style={{ border: '1px solid rgba(250,204,21,0.4)', minWidth: '250px' }}>
+                <span className="text-3xl">{newAchievement.icon}</span>
+                <div>
+                  <p className="text-xs text-yellow-400 font-bold uppercase">🏆 Achievement Unlocked!</p>
+                  <p className="text-sm text-white font-bold">{newAchievement.name}</p>
+                  <p className="text-xs text-blue-300/60">{newAchievement.desc}</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SEARCH OVERLAY */}
+          {showSearch && (
+            <div className="fixed inset-0 z-50 flex items-start justify-center pt-20" style={{ background: 'rgba(0,0,0,0.7)' }} onClick={() => setShowSearch(false)}>
+              <div className="w-full max-w-lg mx-4 animate-fade-in-up" onClick={e => e.stopPropagation()}>
+                <div className="glass rounded-2xl overflow-hidden shadow-2xl" style={{ border: '1px solid rgba(59,130,246,0.3)' }}>
+                  <div className="p-4 flex items-center gap-3 border-b border-blue-500/10">
+                    <span className="text-xl">🔍</span>
+                    <input type="text" autoFocus value={searchQuery} onChange={e => handleSearch(e.target.value)} placeholder="Search flashcards... (type 2+ chars)" className="flex-1 bg-transparent text-white text-lg outline-none placeholder-blue-400/40" />
+                    <button onClick={() => setShowSearch(false)} className="text-blue-400/60 hover:text-white text-sm">ESC</button>
+                  </div>
+                  {searchResults.length > 0 && (
+                    <div className="max-h-80 overflow-y-auto">
+                      {searchResults.map((r, idx) => (
+                        <button key={idx} onClick={() => jumpToCard(r)} className="w-full text-left p-3 border-b border-blue-500/5 hover:bg-blue-500/10 transition-colors">
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <span className="text-sm font-bold text-blue-100">{r.term}</span>
+                              <p className="text-xs text-blue-300/60 mt-0.5 line-clamp-1">{r.def}</p>
+                            </div>
+                            <span className="text-xs px-2 py-0.5 rounded bg-blue-500/10 text-blue-400/70 whitespace-nowrap ml-2">{r.topicName}</span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {searchQuery.length >= 2 && searchResults.length === 0 && (
+                    <div className="p-6 text-center text-blue-400/40 text-sm">No results found.</div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* BOOKMARKS PANEL */}
+          {showBookmarks && (
+            <div className="fixed inset-0 z-50 flex items-start justify-center pt-20" style={{ background: 'rgba(0,0,0,0.7)' }} onClick={() => setShowBookmarks(false)}>
+              <div className="w-full max-w-lg mx-4 animate-fade-in-up" onClick={e => e.stopPropagation()}>
+                <div className="glass rounded-2xl overflow-hidden shadow-2xl" style={{ border: '1px solid rgba(250,204,21,0.2)' }}>
+                  <div className="p-4 flex items-center justify-between border-b border-blue-500/10">
+                    <h3 className="text-lg font-bold text-white">⭐ Bookmarked Cards ({bookmarks.length})</h3>
+                    <button onClick={() => setShowBookmarks(false)} className="text-blue-400/60 hover:text-white text-sm">✕</button>
+                  </div>
+                  <div className="max-h-96 overflow-y-auto">
+                    {bookmarks.length === 0 ? (
+                      <div className="p-8 text-center text-blue-400/40 text-sm">No bookmarks yet. Click ☆ on any card to bookmark it.</div>
+                    ) : bookmarks.map((b, idx) => (
+                      <div key={idx} className="p-3 border-b border-blue-500/5 hover:bg-blue-500/5">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <span className="text-sm font-bold text-blue-100">{b.term}</span>
+                            <p className="text-xs text-blue-300/60 mt-0.5">{b.def}</p>
+                          </div>
+                          <button onClick={() => toggleBookmark(b.id, b)} className="text-yellow-400 hover:text-yellow-300 text-sm ml-2">⭐</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ACHIEVEMENTS MODAL */}
+          {showAchievements && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.7)' }} onClick={() => setShowAchievements(false)}>
+              <div className="w-full max-w-md mx-4 animate-zoom-in" onClick={e => e.stopPropagation()}>
+                <div className="glass rounded-2xl overflow-hidden shadow-2xl" style={{ border: '1px solid rgba(139,92,246,0.3)' }}>
+                  <div className="p-4 border-b border-blue-500/10 text-center">
+                    <h3 className="text-xl font-bold text-white">🏆 Achievements</h3>
+                    <p className="text-xs text-blue-300/60 mt-1">{achievements.length} / {ACHIEVEMENT_DEFS.length} unlocked</p>
+                  </div>
+                  <div className="p-4 grid grid-cols-2 gap-3 max-h-96 overflow-y-auto">
+                    {ACHIEVEMENT_DEFS.map(a => {
+                      const unlocked = achievements.includes(a.id);
+                      return (
+                        <div key={a.id} className={`p-3 rounded-xl text-center transition-all ${unlocked ? 'glass-card' : 'opacity-40'}`} style={unlocked ? { border: '1px solid rgba(250,204,21,0.2)' } : {}}>
+                          <div className="text-2xl mb-1">{unlocked ? a.icon : '🔒'}</div>
+                          <p className="text-xs font-bold text-blue-100">{a.name}</p>
+                          <p className="text-xs text-blue-400/50 mt-0.5">{a.desc}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="p-3 border-t border-blue-500/10"><button onClick={() => setShowAchievements(false)} className="w-full btn-primary text-sm py-2">Close</button></div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* CONTENT */}
+          <div className="relative z-10">
+
+            {/* HEADER */}
+            <header className="glass sticky top-0 z-20" style={{ borderTop: 'none', borderLeft: 'none', borderRight: 'none' }}>
+              <div className="max-w-6xl mx-auto px-3 md:px-4 py-3">
+                <div className="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
+                  <div className="flex items-center space-x-3">
+                    <div className="p-2 rounded-xl" style={{ background: 'linear-gradient(135deg,#3b82f6,#6366f1)' }}>
+                      <TerminalIcon className="w-5 h-5 md:w-6 md:h-6 text-white" />
+                    </div>
+                    <div>
+                      <h1 className="text-lg md:text-xl font-bold text-white">IT Revision <span className="gradient-text">ULTIMATE</span></h1>
+                      <p className="text-xs text-blue-300/60 hidden md:block">{totalCards} Flashcards • {EXAM_QUESTIONS.length} Questions • {progressPercent}% Mastered</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 md:gap-3 flex-wrap justify-center">
+                    {/* Streak */}
+                    <div className="flex items-center glass px-2 py-1 rounded-lg text-xs" title="Study streak">
+                      <span className="text-orange-400 mr-1">🔥</span>
+                      <span className="text-orange-300 font-bold">{studyStreak.count}</span>
+                    </div>
+                    {/* Progress mini bar */}
+                    <div className="hidden md:flex items-center glass px-2 py-1 rounded-lg text-xs gap-2" title={`${progressPercent}% of cards reviewed`}>
+                      <div className="w-16 h-1.5 rounded-full bg-blue-900/50 overflow-hidden"><div className="h-full rounded-full" style={{ width: `${progressPercent}%`, background: 'linear-gradient(90deg,#3b82f6,#8b5cf6)' }}></div></div>
+                      <span className="text-blue-300/60">{progressPercent}%</span>
+                    </div>
+                    {/* Timer */}
+                    <div className="flex items-center glass px-3 py-1.5 rounded-lg space-x-2 text-sm">
+                      <ClockIcon className="w-4 h-4 text-blue-400" />
+                      <span className="text-blue-200 font-mono text-xs md:text-sm">{formatTime(studySeconds)}</span>
+                      <button onClick={() => setTimerRunning(!timerRunning)}
+                        className={`px-2 py-0.5 rounded text-xs font-bold transition-all ${timerRunning ? 'bg-red-500/80 text-white' : 'bg-emerald-500/80 text-white'}`}>
+                        {timerRunning ? '⏸' : '▶'}
+                      </button>
+                    </div>
+                    {/* Quick actions */}
+                    <button onClick={() => setShowSearch(true)} className="glass p-1.5 rounded-lg text-blue-300/70 hover:text-white transition-all text-sm" title="Search (/)">🔍</button>
+                    <button onClick={() => setShowBookmarks(true)} className="glass p-1.5 rounded-lg text-blue-300/70 hover:text-white transition-all text-sm" title="Bookmarks">⭐</button>
+                    <button onClick={() => setShowAchievements(true)} className="glass p-1.5 rounded-lg text-blue-300/70 hover:text-white transition-all text-sm" title="Achievements">🏆</button>
+                    {/* Nav */}
+                    <nav className="flex space-x-1 glass p-1 rounded-lg">
+                      <button onClick={() => setActiveTab('study')} className={`px-3 py-1.5 md:py-2 rounded-md text-xs md:text-sm font-bold transition-all ${activeTab === 'study' ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30' : 'text-blue-300/70 hover:text-white hover:bg-white/5'}`}>📚 Cards</button>
+                      <button onClick={() => setActiveTab('read')} className={`px-3 py-1.5 md:py-2 rounded-md text-xs md:text-sm font-bold transition-all ${activeTab === 'read' ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30' : 'text-blue-300/70 hover:text-white hover:bg-white/5'}`}>📖 Guide</button>
+                      <button onClick={() => setActiveTab('exam')} className={`px-3 py-1.5 md:py-2 rounded-md text-xs md:text-sm font-bold transition-all ${activeTab.includes('exam') ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30' : 'text-blue-300/70 hover:text-white hover:bg-white/5'}`}>🧪 Exam</button>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <main className="max-w-6xl mx-auto px-3 md:px-4 py-4 md:py-6">
+
+              {/* STUDY MODE */}
+              {activeTab === 'study' && (
+                <div className="space-y-4 md:space-y-6 animate-fade-in-up">
+                  {/* Phase selector */}
+                  <div className="grid grid-cols-3 gap-2 md:gap-4">
+                    {['phase1', 'phase2', 'phase3'].map((ph, idx) => {
+                      const isActive = activePhase === ph;
+                      const data = FLASHCARD_DATA[ph];
+                      const cardCount = data.topics.reduce((s, t) => s + t.cards.length, 0);
+                      const emojis = ['🔧', '⚙️', '🛡️'];
+                      return (
+                        <button key={ph} onClick={() => switchPhase(ph)}
+                          className={`p-3 md:p-4 rounded-xl text-left transition-all ${isActive ? 'glass-card ring-1 ring-blue-500/50 shadow-lg shadow-blue-500/10' : 'glass-card opacity-70 hover:opacity-100'}`}>
+                          <div className="text-lg md:text-2xl mb-1">{emojis[idx]}</div>
+                          <div className="text-xs font-extrabold uppercase tracking-wider text-blue-400/70 mb-0.5">Level {idx + 1}</div>
+                          <div className="font-extrabold text-sm md:text-base text-blue-100 truncate">{data.title.split(':')[1]}</div>
+                          <div className="text-xs text-blue-300/50 mt-1">{cardCount} cards</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {/* Topics + Cards */}
+                  <div className="glass rounded-2xl overflow-hidden">
+                    <div className="border-b border-blue-500/10 p-3 md:p-4 flex overflow-x-auto space-x-2 no-scrollbar">
+                      {FLASHCARD_DATA[activePhase].topics.map((t, idx) => (
+                        <button key={idx} onClick={() => { setActiveTopic(idx); setShuffledCards(null); }}
+                          className={`whitespace-nowrap px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all ${activeTopic === idx ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'glass-card text-blue-300/70 hover:text-blue-200'}`}>
+                          {t.category}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="p-3 md:p-6 min-h-[300px] md:min-h-[400px]">
+                      <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
+                        <h2 className="text-base md:text-xl font-extrabold text-blue-100">{FLASHCARD_DATA[activePhase].topics[activeTopic].category}</h2>
+                        <div className="flex items-center gap-2">
+                          <button onClick={toggleShuffle} className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${shuffledCards ? 'bg-purple-600/50 text-purple-200' : 'glass-card text-blue-300/60 hover:text-blue-200'}`} title="Shuffle cards">🔀 {shuffledCards ? 'Unshuffle' : 'Shuffle'}</button>
+                          <button onClick={startSpeedRound} className="px-3 py-1 rounded-lg text-xs font-bold glass-card text-orange-300/70 hover:text-orange-200 transition-all" title="Speed Round">⚡ Speed</button>
+                          <span className="text-xs px-2 py-1 rounded-md font-bold text-blue-300" style={{ background: 'rgba(59,130,246,0.15)' }}>{FLASHCARD_DATA[activePhase].topics[activeTopic].cards.length} Terms</span>
+                        </div>
+                      </div>
+                      {renderFlashcards()}
+                    </div>
+                  </div>
+                  {/* Keyboard shortcuts hint */}
+                  <div className="text-center text-xs text-blue-400/30 hidden md:block">
+                    ⌨️ <kbd className="px-1 py-0.5 rounded bg-blue-900/30 text-blue-400/50 mx-0.5">/</kbd> Search • <kbd className="px-1 py-0.5 rounded bg-blue-900/30 text-blue-400/50 mx-0.5">←→</kbd> Navigate Topics • <kbd className="px-1 py-0.5 rounded bg-blue-900/30 text-blue-400/50 mx-0.5">ESC</kbd> Close
+                  </div>
+                </div>
+              )}
+
+              {/* SPEED ROUND MODE */}
+              {activeTab === 'speed' && (
+                <div className="max-w-lg mx-auto text-center animate-fade-in-up">
+                  {!speedFinished ? (
+                    <div>
+                      <div className="flex justify-between items-center mb-6">
+                        <div className="glass px-4 py-2 rounded-xl">
+                          <span className="text-xs text-blue-400/60 uppercase font-bold">Time</span>
+                          <p className={`text-3xl font-bold font-mono ${speedTimer <= 10 ? 'text-red-400' : 'text-white'}`}>{speedTimer}s</p>
+                        </div>
+                        <div className="text-5xl">⚡</div>
+                        <div className="glass px-4 py-2 rounded-xl">
+                          <span className="text-xs text-emerald-400/60 uppercase font-bold">Score</span>
+                          <p className="text-3xl font-bold text-emerald-400">{speedScore}</p>
+                        </div>
+                      </div>
+                      {speedCards[speedIdx] && (
+                        <div onClick={handleSpeedFlip} className="glass-card rounded-2xl p-8 cursor-pointer hover:scale-[1.02] transition-transform" style={{ border: '1px solid rgba(250,204,21,0.2)' }}>
+                          <p className="text-xs text-blue-400/40 mb-4">TAP / SPACE when you know it!</p>
+                          <h2 className="text-2xl font-extrabold text-white mb-4">{speedCards[speedIdx].term}</h2>
+                          <p className="text-sm text-blue-300/60">{speedCards[speedIdx].def}</p>
+                        </div>
+                      )}
+                      <p className="text-xs text-blue-400/30 mt-6">Tap the card or press SPACE/ENTER for each card you know</p>
+                    </div>
+                  ) : (
+                    <div className="glass rounded-2xl p-8 animate-zoom-in">
+                      <div className="text-5xl mb-4">⚡</div>
+                      <h2 className="text-2xl font-bold text-white mb-2">Speed Round Complete!</h2>
+                      <p className="text-blue-300/60 mb-6">You reviewed {speedScore} cards in 60 seconds!</p>
+                      <div className="glass-card p-4 rounded-xl mb-6">
+                        <div className="text-4xl font-bold text-yellow-400">{speedScore}</div>
+                        <div className="text-xs text-blue-400/50">Cards per minute</div>
+                      </div>
+                      <div className="flex gap-3">
+                        <button onClick={startSpeedRound} className="flex-1 btn-primary py-3">Again ⚡</button>
+                        <button onClick={() => setActiveTab('study')} className="flex-1 py-3 glass text-blue-300/60 hover:text-white rounded-lg transition-all">📚 Back to Cards</button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* READING / STUDY GUIDE MODE */}
+              {activeTab === 'read' && (
+                <div className="space-y-4 md:space-y-6 animate-fade-in-up">
+                  <div className="text-center py-4">
+                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">📖 Complete Study Guide</h2>
+                    <p className="text-blue-300/60 text-sm md:text-base">Read through all the material at your own pace</p>
+                  </div>
+                  <div className="flex justify-center space-x-2 mb-4">
+                    {STUDY_GUIDE.map((phase, idx) => (
+                      <button key={idx} onClick={() => setReadingPhase(idx)}
+                        className={`px-3 md:px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all ${readingPhase === idx ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/20' : 'glass-card text-blue-300/70 hover:text-emerald-300'}`}>
+                        {phase.title.split(':')[0]}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="glass rounded-2xl p-4 md:p-8 study-section">
+                    <h2 className="text-xl md:text-2xl font-extrabold text-blue-100 mb-1">{STUDY_GUIDE[readingPhase].title}</h2>
+                    <p className="text-blue-400/60 mb-6 italic text-sm">{STUDY_GUIDE[readingPhase].subtitle}</p>
+                    {STUDY_GUIDE[readingPhase].sections.map((sec, idx) => (
+                      <div key={idx} className="mb-6 pb-6 border-b border-blue-500/10 last:border-0 animate-fade-in-up" style={{ animationDelay: `${idx * 0.08}s` }}>
+                        <h3>{sec.heading}</h3>
+                        <div dangerouslySetInnerHTML={{ __html: sec.content }} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* EXAM DASHBOARD */}
+              {activeTab === 'exam' && (
+                <div className="max-w-4xl mx-auto space-y-6 md:space-y-8 animate-fade-in-up">
+                  <div className="text-center py-6 md:py-8">
+                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">🧪 Examination Center</h2>
+                    <p className="text-blue-300/60 text-sm md:text-base">{EXAM_QUESTIONS.length} questions available. All randomized.</p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    {/* Standard */}
+                    <div className="glass-card p-5 md:p-6 rounded-2xl animate-fade-in-up stagger-1">
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl animate-float" style={{ background: 'rgba(59,130,246,0.15)' }}>📝</div>
+                      <h3 className="text-lg font-extrabold mb-2 text-blue-100">Standard Test</h3>
+                      <p className="text-sm text-blue-300/60 mb-6">25 random questions to test your knowledge.</p>
+                      <button onClick={() => startExam('standard')} className="w-full btn-primary text-sm">Start Standard →</button>
+                    </div>
+                    {/* Marathon */}
+                    <div className="glass-card p-5 md:p-6 rounded-2xl animate-fade-in-up stagger-2">
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl animate-float" style={{ background: 'rgba(139,92,246,0.15)', animationDelay: '0.5s' }}>🏃</div>
+                      <h3 className="text-lg font-extrabold mb-2 text-purple-200">Marathon</h3>
+                      <p className="text-sm text-blue-300/60 mb-6">All {EXAM_QUESTIONS.length} questions. Can you finish?</p>
+                      <button onClick={() => startExam('marathon')} className="w-full btn-primary btn-purple text-sm">Start Marathon →</button>
+                    </div>
+                    {/* Survival */}
+                    <div className="glass-card p-5 md:p-6 rounded-2xl animate-fade-in-up stagger-3" style={{ borderColor: 'rgba(239,68,68,0.2)' }}>
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl animate-float" style={{ background: 'rgba(239,68,68,0.15)', animationDelay: '1s' }}>💀</div>
+                      <h3 className="text-lg font-extrabold mb-2 text-red-300">Survival Mode</h3>
+                      <p className="text-sm text-blue-300/60 mb-6">3 lives ❤️❤️❤️ — answer until you die.</p>
+                      <button onClick={() => startExam('survival')} className="w-full btn-primary btn-danger text-sm">Enter Survival →</button>
+                    </div>
+                  </div>
+                  {/* Exam History */}
+                  {examHistory.length > 0 && (
+                    <div className="glass rounded-2xl p-4 md:p-6">
+                      <h3 className="text-lg font-bold text-white mb-4">📊 Recent Exam History</h3>
+                      <div className="grid gap-2">
+                        {examHistory.slice(-5).reverse().map((h, idx) => (
+                          <div key={idx} className="flex justify-between items-center glass-card p-3 rounded-xl text-sm">
+                            <div className="flex items-center gap-3">
+                              <span className="text-lg">{h.mode === 'survival' ? '💀' : h.mode === 'marathon' ? '🏃' : '📝'}</span>
+                              <div>
+                                <span className="text-blue-100 font-bold capitalize">{h.mode}</span>
+                                <span className="text-blue-400/40 text-xs ml-2">{h.date}</span>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className="text-blue-300/60 text-xs">{h.score}/{h.total}</span>
+                              <span className={`font-bold text-sm ${h.accuracy >= 80 ? 'text-emerald-400' : h.accuracy >= 50 ? 'text-yellow-400' : 'text-red-400'}`}>{h.accuracy}%</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {/* Keyboard hints */}
+                  <div className="text-center text-xs text-blue-400/30 hidden md:block">
+                    ⌨️ Press <kbd className="px-1 py-0.5 rounded bg-blue-900/30 text-blue-400/50 mx-0.5">1-4</kbd> to select answers • <kbd className="px-1 py-0.5 rounded bg-blue-900/30 text-blue-400/50 mx-0.5">Enter</kbd> for next question
+                  </div>
+                </div>
+              )}
+
+              {/* EXAM RUNNING */}
+              {activeTab === 'exam_running' && !examFinished && (
+                <div className="max-w-2xl mx-auto animate-fade-in-up">
+                  {/* Progress bar */}
+                  <div className="progress-bar mb-4"><div className="progress-fill" style={{ width: `${examProgress}%` }}></div></div>
+                  {/* Stats bar */}
+                  <div className="flex justify-between items-center mb-4 glass p-3 md:p-4 rounded-xl">
+                    <div>
+                      <span className="text-xs text-blue-400/60 uppercase font-bold">Question</span>
+                      <p className="text-xl md:text-2xl font-bold text-white">{qIndex + 1} <span className="text-sm text-blue-400/40 font-normal">/ {currentQuestions.length}</span></p>
+                    </div>
+                    {examMode === 'survival' && (
+                      <div className="flex flex-col items-center">
+                        <span className="text-xs text-red-400/80 uppercase font-bold mb-1">Lives</span>
+                        <div className="flex space-x-1 text-lg">{[...Array(3)].map((_, i) => (<span key={i} className={`heart ${i >= lives ? 'heart-dead' : ''}`}>{i < lives ? '❤️' : '🖤'}</span>))}</div>
+                      </div>
+                    )}
+                    <div className="text-right">
+                      <span className="text-xs text-emerald-400/80 uppercase font-bold">Score</span>
+                      <p className="text-xl md:text-2xl font-bold text-emerald-400">{score}</p>
+                    </div>
+                  </div>
+                  {/* Question card */}
+                  <div className="glass rounded-2xl overflow-hidden">
+                    <div className="p-5 md:p-8">
+                      <h3 className="text-lg md:text-xl font-bold text-blue-100 mb-6 leading-relaxed">{currentQuestions[qIndex].q}</h3>
+                      <div className="space-y-2 md:space-y-3">
+                        {currentQuestions[qIndex].opts.map((opt, idx) => {
+                          let btnClass = "w-full p-3 md:p-4 text-left rounded-xl border transition-all font-medium flex justify-between items-center text-sm md:text-base ";
+                          if (answerStatus) {
+                            if (opt === currentQuestions[qIndex].a) btnClass += "border-emerald-500/50 bg-emerald-500/15 text-emerald-300";
+                            else if (opt === selectedAnswer) btnClass += "border-red-500/50 bg-red-500/15 text-red-300";
+                            else btnClass += "border-blue-500/10 bg-blue-500/5 text-blue-400/40";
+                          } else btnClass += "border-blue-500/15 hover:border-blue-400/40 hover:bg-blue-500/10 text-blue-200 cursor-pointer";
+                          return (
+                            <button key={idx} onClick={() => handleAnswer(opt)} disabled={!!answerStatus} className={btnClass} style={{ animationDelay: `${idx * 0.05}s` }}>
+                              <span className="flex items-center gap-2"><span className="w-6 h-6 rounded-full text-xs flex items-center justify-center font-bold" style={{ background: 'rgba(59,130,246,0.15)', color: '#60a5fa' }}>{idx + 1}</span> {opt}</span>
+                              {answerStatus && opt === currentQuestions[qIndex].a && <span className="text-emerald-400">✓</span>}
+                              {answerStatus && opt === selectedAnswer && opt !== currentQuestions[qIndex].a && <span className="text-red-400">✗</span>}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div className="border-t border-blue-500/10 p-3 md:p-4 flex justify-end" style={{ background: 'rgba(15,20,50,0.4)' }}>
+                      <button onClick={nextQuestion} disabled={!answerStatus}
+                        className={`flex items-center space-x-2 px-5 md:px-6 py-2.5 md:py-3 rounded-lg font-bold text-sm transition-all ${answerStatus ? 'btn-primary' : 'glass text-blue-400/40 cursor-not-allowed'}`}>
+                        <span>{examMode === 'survival' && lives <= 0 && answerStatus === 'incorrect' ? 'Finish' : 'Next →'}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* EXAM RESULTS */}
+              {activeTab === 'exam_running' && examFinished && (
+                <div className="max-w-xl mx-auto text-center glass p-6 md:p-8 rounded-2xl animate-zoom-in">
+                  <div className="text-5xl md:text-6xl mb-4 animate-float">🏆</div>
+                  <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Exam Complete!</h2>
+                  <p className="text-blue-300/60 mb-8 text-sm md:text-base">{examMode === 'survival' ? `You survived ${qIndex + 1} rounds!` : `You completed the ${examMode} exam.`}</p>
+                  <div className="grid grid-cols-2 gap-4 mb-8">
+                    <div className="glass-card p-4 rounded-xl"><div className="text-xs text-blue-400/60">Total Score</div><div className="text-2xl md:text-3xl font-bold text-blue-100 animate-count">{score}</div></div>
+                    <div className="glass-card p-4 rounded-xl"><div className="text-xs text-blue-400/60">Accuracy</div><div className="text-2xl md:text-3xl font-bold animate-count" style={{ color: Math.round((score / (qIndex + 1)) * 100) >= 80 ? '#34d399' : Math.round((score / (qIndex + 1)) * 100) >= 50 ? '#fbbf24' : '#f87171' }}>{Math.round((score / (qIndex + 1)) * 100)}%</div></div>
+                  </div>
+                  <div className="flex flex-col space-y-3">
+                    <button onClick={() => setActiveTab('exam')} className="w-full btn-primary py-3">Back to Exam Center</button>
+                    <button onClick={() => setActiveTab('study')} className="w-full py-3 text-blue-400/60 hover:text-blue-300 transition-colors text-sm">📚 Review Flashcards</button>
+                  </div>
+                </div>
+              )}
+
+            </main>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<ITRevisionUltimate />);
+  </script>
+</body>
+
+</html>
